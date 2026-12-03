@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PROJECT MEGAMI</title>
+<link rel="icon" href="assets/favicon.png">
 <meta name="description" content="ROY(ロイ)の制作プロジェクトをまとめたポートフォリオ。ゲーム、Webサービス、Minecraft、ファッション。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .nav{position:sticky;top:0;z-index:20;background:rgba(7,8,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .nav .in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-size:14px}
-.ring{width:18px;height:18px;border:2px solid var(--halo);border-radius:50%;box-shadow:0 0 12px rgba(216,192,138,.35)}
+.brand img{width:30px;height:auto}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 .nav ul a{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--sub);transition:color .2s}
 .nav ul a:hover{color:var(--ink)}
@@ -47,8 +48,7 @@ a{color:inherit;text-decoration:none}
   linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 72px;mask-image:linear-gradient(#000,transparent 92%)}
 .hero .in{position:relative;padding-block:96px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:end}
 .hero h1{margin:16px 0 0;font-size:clamp(52px,10.5vw,140px);line-height:.86;font-weight:900;font-stretch:125%}
-.hero h1 span{display:block}
-.hero h1 .g{color:transparent;-webkit-text-stroke:1.5px var(--halo)}
+.hero h1 img{width:min(720px,100%);height:auto}
 .hero .copy{margin:28px 0 0;font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:.04em}
 .hero .copy small{display:block;margin-top:6px;font-size:14px;font-weight:400;color:var(--sub);letter-spacing:0}
 .facts{border-top:1px solid var(--line2);display:grid}
@@ -86,6 +86,7 @@ section{scroll-margin-top:70px}
 .info{display:flex;flex-direction:column;gap:22px;min-width:0}
 .info .no{display:flex;gap:12px;align-items:center}
 .info .no i{width:28px;height:2px;background:var(--c)}
+.ttl-icon{width:56px;height:56px;display:inline-block;vertical-align:middle;margin:0 14px 6px 0}
 .info h3{margin:0;font-size:clamp(34px,4.4vw,54px);line-height:1;font-weight:900}
 .info h3 small{display:block;margin-top:12px;font-family:var(--f-jp);font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--sub);text-transform:none;font-stretch:100%}
 .info p{margin:0;color:#c9c9d3;max-width:34em}
@@ -123,10 +124,7 @@ section{scroll-margin-top:70px}
 .work .meta{display:flex;flex-wrap:wrap;gap:6px}
 .work .meta span{font-size:11px;color:var(--sub);border:1px solid var(--line2);border-radius:2px;padding:0 8px}
 .work .state{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
-.art-aster{background:radial-gradient(circle at 70% 40%,rgba(140,120,255,.35),transparent 55%),#0b0b16;display:grid;place-items:center}
-.art-aster .page{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5;color:#d9d6ff;text-align:left;width:78%}
-.art-aster .page em{font-style:normal;border-bottom:1px dashed #9a8cff}
-.art-aster .page small{display:block;font-family:var(--f-jp);font-size:11px;color:#8f89c8;margin-top:4px}
+.art-aster{background:radial-gradient(ellipse at 50% 70%,#3b2a55,#0c0b18 75%);padding:10px 20px}
 .art-logo{height:100%;display:grid;grid-template:100%/100%;padding:20px 28px}
 .art-logo img{width:100%;height:100%;object-fit:contain;min-height:0}
 .art-flash{background:#000;padding:0}.art-flash img{object-fit:cover;transform:scale(.8)}
@@ -186,7 +184,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:clip-path .9s cubic-bezier(.77,0,.18,1)}
 #intro.out{clip-path:inset(0 0 100% 0)}
 #intro .box{display:flex;flex-direction:column;align-items:center;gap:22px;width:min(420px,84vw)}
-#intro svg{width:120px;height:120px;overflow:visible}
+#intro svg{width:150px;height:150px;overflow:visible}
+#intro .emb{position:relative;display:grid;place-items:center}
+#intro .emb img{position:absolute;width:86px;opacity:0;animation:fade .6s .7s forwards}
+@keyframes fade{to{opacity:1}}
 #intro circle{fill:none;stroke:var(--halo);stroke-width:1.5;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.1s cubic-bezier(.6,0,.2,1) forwards;filter:drop-shadow(0 0 6px rgba(216,192,138,.6))}
 #intro circle.b{stroke-width:.8;opacity:.4;animation-delay:.25s}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -216,7 +217,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 
 <nav class="nav" aria-label="メニュー"><div class="in">
-  <a class="brand en" href="#top"><span class="ring" aria-hidden="true"></span>Project Megami</a>
+  <a class="brand en" href="#top"><img src="assets/emblem.png" alt="">Project Megami</a>
   <ul><li><a href="#works">WORKS</a></li><li><a href="#channel">CHANNEL</a></li><li><a href="#about">ABOUT</a></li></ul>
 </div></nav>
 
@@ -225,7 +226,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="in">
     <div>
       <div class="label">Works of ROY — since 2021</div>
-      <h1 class="en"><span>Project</span><span class="g">Megami</span></h1>
+      <h1><img src="assets/logo-megami.webp" alt="PROJECT MEGAMI" width="1200" height="350"></h1>
       <p class="copy">ゲーム、アプリ、服。<small>ジャンルを決めずに、欲しいものを作る。ROY（ロイ）の制作プロジェクトの一覧です。</small></p>
     </div>
     <div class="facts" id="facts"></div>
@@ -312,7 +313,7 @@ const FEATURED = [
    desc:"駅の忘れ物センターで働く男が主人公のホラーゲーム。持ち主の分からない落とし物に囲まれた、閉ざされた夜の窓口が舞台。制作には一部 Meshy を使用しています。",
    spec:[["Genre","ホラー"],["Stage","駅の忘れ物センター"],["Tools","Meshy（一部）"],["Status","制作中"]],
    links:[]},
-  {name:"まよナビ", jp:1, sub:"迷わない攻略サイト", c:"#e0a92a", pct:55, tag:"WEB / GAME GUIDE",
+  {name:"まよナビ", jp:1, icon:"assets/icon-mayonavi.png", sub:"迷わない攻略サイト", c:"#e0a92a", pct:55, tag:"WEB / GAME GUIDE",
    img:"assets/shot-mayonavi.jpg", img2:"assets/shot-mayonavi-ck.jpg",
    desc:"迷わないためのゲーム攻略サイト。いまの進み具合から「次にやること」がその場で示されます。第1弾は CORE KEEPER。全モンスター・アイテムの図鑑、ワールドマップ、料理シミュレーターも。",
    spec:[["Game #1","CORE KEEPER"],["Navi","次にやることを表示"],["Database","モンスター・アイテム図鑑"],["Tools","マップ・料理シミュレーター"]],
@@ -374,7 +375,7 @@ document.getElementById("featured").innerHTML=FEATURED.map((f,i)=>`
   </div>
   <div class="info">
     <div class="no"><i></i><span class="label">${String(i+1).padStart(2,"0")} / Featured</span></div>
-    <h3 class="${f.jp?"":"en"}">${esc(f.name)}<small>${esc(f.sub)}</small></h3>
+    <h3 class="${f.jp?"":"en"}">${f.icon?`<img class="ttl-icon" src="${f.icon}" alt="">`:""}${esc(f.name)}<small>${esc(f.sub)}</small></h3>
     <p>${esc(f.desc)}</p>
     ${prog(f.pct,f.c)}
     <dl class="spec">${f.spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -384,7 +385,7 @@ document.getElementById("featured").innerHTML=FEATURED.map((f,i)=>`
 
 function art(w){
   if(w.art=="img")return `<img src="${w.img}" alt="" loading="lazy">`;
-  if(w.art=="aster")return `<div class="art-aster" style="height:100%"><div class="page">“I can't remember <em>who I was</em> before the rain.”<small>雨の前の自分が、思い出せない。</small></div></div>`;
+  if(w.art=="aster")return `<div class="art-logo art-aster"><img src="assets/logo-aster.webp" alt=""></div>`;
   if(w.art=="flash")return `<div class="art-logo art-flash"><img src="assets/logo-flashpass.png" alt=""></div>`;
   if(w.art=="venus")return `<div class="art-logo art-venus"><img src="assets/logo-venusparty.webp" alt=""></div>`;
   if(w.art=="myoz")return `<div class="art-logo art-myoz"><img src="assets/logo-myoz.png" alt=""></div>`;
@@ -449,7 +450,7 @@ shortsEl.addEventListener("click",e=>{const b=e.target.closest("button[data-id]"
   const names=all.map(p=>p.name);
   const el=document.createElement("div");el.id="intro";el.setAttribute("aria-hidden","true");
   el.innerHTML=`<div class="box">
-    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/><circle class="b" cx="60" cy="60" r="44" transform="rotate(-90 60 60)"/></svg>
+    <div class="emb"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/><circle class="b" cx="60" cy="60" r="44" transform="rotate(-90 60 60)"/></svg><img src="assets/emblem.png" alt=""></div>
     <div class="word en">${[..."MEGAMI"].map((c,i)=>`<span style="animation-delay:${.35+i*.06}s">${c}</span>`).join("")}</div>
     <div class="load"><div class="row"><span id="iName">LOADING</span><span id="iNum">00/${String(names.length).padStart(2,"0")}</span></div><div class="bar"><i id="iBar"></i></div></div>
   </div><div class="skip">TAP TO SKIP</div>`;

@@ -7,6 +7,6 @@
 - assets: BOWFLIT・まよナビは各サイトのスクショ（Playwright で撮影）、DIEMORT は gamemake/art/raw の夕焼け背景。忘れ物センターは素材が無いので CSS の遺失物札。
 - YouTube: `YT_VIDEOS` は投稿動画（/videos タブの6本、配信アーカイブは載せない）、`YT_SHORTS` は再生数の多いショート4本。一覧は www.youtube.com/@roy_megami/videos と /shorts のHTMLの ytInitialData から取れる（環境 kouryaku で youtube/twitch を許可済み）。
 - Twitch トップクリップは未設定（公開ページはJS描画でスラッグが取れない）。だいきにクリップURLをもらって `TWITCH_CLIP` に入れる。
-- ロゴ: 忘れ物センター・FLASH PASS・VENUS PARTY（旧 megami MMG）・MYOZ は だいきから受け取った画像（assets/logo-*）。PROJECT MEGAMI のロゴはChatGPTに依頼中。
+- ロゴ: 忘れ物センター・FLASH PASS・VENUS PARTY（旧 megami MMG）・MYOZ は だいきから受け取った画像（assets/logo-*）。PROJECT MEGAMI のロゴ（logo-megami.webp、金属調）とエンブレム（emblem.png・favicon.png）、ASTER I のロゴ（logo-aster.webp）、まよナビのアイコン（icon-mayonavi.png、迷える羊＋矢印）も受け取り済み。
 - 直したら main に commit・push すれば Pages に反映される。
 - 起動演出: 光の輪→MEGAMI→作品名を読み込む表示→幕が上がる（1タブ1回、タップで飛ばせる、動きを減らす設定なら出さない）。
