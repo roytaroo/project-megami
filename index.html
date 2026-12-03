@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROJECT MEGAMI</title>
+<meta name="description" content="ROY(ロイ)の制作プロジェクトをまとめたポートフォリオ。ゲーム、Webサービス、Minecraft、ファッション。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 制作スタジオのサイト。黒地に作品ごとの色。上に注目の3作、下にその他の作品、チャンネル、プロフィール */
+:root{
+  --bg:#07080b; --bg2:#0d0f14; --bg3:#14171e;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --ink:#ecebf1; --sub:#8a8e9e; --dim:#555a6a;
+  --halo:#d8c08a;
+  --f-en:"Archivo","Zen Kaku Gothic New",sans-serif;
+  --f-jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --max:1180px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--halo);outline-offset:3px}
+.in{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.en{font-family:var(--f-en);font-stretch:118%;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,8,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px}
+.ring{width:18px;height:18px;border:2px solid var(--halo);border-radius:50%;box-shadow:0 0 12px rgba(216,192,138,.35)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--sub);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 55% at 78% 30%,rgba(216,192,138,.10),transparent 70%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 72px;mask-image:linear-gradient(#000,transparent 92%)}
+.hero .in{position:relative;padding-block:96px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:end}
+.hero h1{margin:16px 0 0;font-size:clamp(52px,10.5vw,140px);line-height:.86;font-weight:900;font-stretch:125%}
+.hero h1 span{display:block}
+.hero h1 .g{color:transparent;-webkit-text-stroke:1.5px var(--halo)}
+.hero .copy{margin:28px 0 0;font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:.04em}
+.hero .copy small{display:block;margin-top:6px;font-size:14px;font-weight:400;color:var(--sub);letter-spacing:0}
+.facts{border-top:1px solid var(--line2);display:grid}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts b{font-family:var(--f-mono);font-size:22px;font-weight:600}
+.facts span{font-size:13px;color:var(--sub)}
+.halo{position:absolute;right:-120px;top:-160px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(216,192,138,.18);pointer-events:none}
+.halo::after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(216,192,138,.10)}
+
+/* SECTION HEAD */
+section{scroll-margin-top:70px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-block:88px 32px;border-bottom:1px solid var(--line);margin-bottom:0}
+.head h2{margin:8px 0 0;font-size:clamp(30px,4.6vw,52px);line-height:1}
+.head p{margin:0;color:var(--sub);font-size:14px;max-width:26em}
+
+/* PROGRESS */
+.prog{display:grid;gap:8px}
+.prog .top{display:flex;justify-content:space-between;align-items:baseline}
+.prog .pct{font-family:var(--f-mono);font-size:28px;font-weight:600;line-height:1}
+.prog .pct small{font-size:14px;color:var(--sub);margin-left:2px}
+.bar{position:relative;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c);border-radius:3px}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--bg) calc(25% - 1px) 25%)}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--dim)}
+.phases span.on{color:var(--sub)}
+.phases span.now{color:var(--c)}
+
+/* FEATURED */
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding-block:72px;border-bottom:1px solid var(--line);align-items:center}
+.feat:nth-child(even) .visual{order:2}
+.visual{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2);aspect-ratio:16/10;max-width:100%}
+.visual img.shot{width:100%;height:100%;object-fit:cover;object-position:top}
+.visual .tag{position:absolute;left:14px;top:14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;background:rgba(0,0,0,.6);border:1px solid var(--line2);padding:3px 10px;border-radius:3px;backdrop-filter:blur(4px)}
+.visual .sub-shot{position:absolute;right:14px;bottom:14px;width:42%;border-radius:4px;border:1px solid var(--line2);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.info{display:flex;flex-direction:column;gap:22px;min-width:0}
+.info .no{display:flex;gap:12px;align-items:center}
+.info .no i{width:28px;height:2px;background:var(--c)}
+.info h3{margin:0;font-size:clamp(34px,4.4vw,54px);line-height:1;font-weight:900}
+.info h3 small{display:block;margin-top:12px;font-family:var(--f-jp);font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--sub);text-transform:none;font-stretch:100%}
+.info p{margin:0;color:#c9c9d3;max-width:34em}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.spec div{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.spec div:nth-child(odd){padding-right:12px}
+.spec dt{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.spec dd{margin:0;font-size:14px;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;font-size:13px;font-weight:700;letter-spacing:.06em;border:1px solid var(--line2);border-radius:3px;transition:background .2s,border-color .2s,color .2s}
+.btn.primary{background:var(--c);border-color:var(--c);color:#fff}
+.btn:hover{border-color:var(--ink)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn svg{width:14px;height:14px}
+.note{font-size:12px;color:var(--dim);font-family:var(--f-mono);letter-spacing:.08em}
+
+/* 忘れ物センター(素材なし: タイポグラフィで構成) */
+.lost{display:grid;place-items:center;background:
+  linear-gradient(180deg,rgba(184,214,196,.06),transparent 40%),
+  repeating-linear-gradient(90deg,#0b0d0e 0 46px,#0e1112 46px 48px),#0b0d0e}
+.lost::before{content:"";position:absolute;left:8%;right:8%;top:10%;height:3px;background:#cfe8da;border-radius:2px;box-shadow:0 0 18px 4px rgba(190,230,210,.35),0 0 60px 20px rgba(190,230,210,.08);animation:flicker 7s infinite}
+@keyframes flicker{0%,91%,100%{opacity:1}92%{opacity:.25}93%{opacity:1}95%{opacity:.4}96%{opacity:1}}
+.ticket{position:relative;width:min(300px,72%);background:#e8e2d2;color:#2a2722;padding:20px 22px 18px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(0,0,0,.7);font-family:var(--f-jp)}
+.ticket::before{content:"";position:absolute;left:18px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#0b0d0e;box-shadow:inset 0 0 0 2px #b9b2a0}
+.ticket .t1{padding-left:24px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:#6d675b;border-bottom:1px solid #b9b2a0;padding-bottom:6px}
+.ticket .t2{padding-left:24px;font-size:24px;font-weight:900;letter-spacing:.12em;margin:10px 0 4px}
+.ticket .t3{padding-left:24px;font-size:11px;color:#6d675b;line-height:1.7}
+.ticket .stamp{position:absolute;right:14px;bottom:12px;border:2px solid #a83a32;color:#a83a32;font-size:11px;font-weight:900;padding:1px 6px;transform:rotate(8deg);letter-spacing:.1em;opacity:.85}
+
+/* WORKS GRID */
+.works{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.work{background:var(--bg);padding:28px 26px 30px;display:flex;flex-direction:column;gap:18px;grid-column:span 2;min-width:0;position:relative;transition:background .25s}
+.work:hover{background:var(--bg2)}
+.work.wide{grid-column:span 3}
+.work .art{height:150px;margin:-28px -26px 0;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.work .art img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.work h3{margin:0;font-size:26px;line-height:1.05;font-weight:900}
+.work h3 small{display:block;margin-top:8px;font-family:var(--f-jp);font-size:12px;font-weight:500;color:var(--sub);text-transform:none;font-stretch:100%;letter-spacing:.04em}
+.work p{margin:0;font-size:14px;color:#bdbdc8;flex:1}
+.work .meta{display:flex;flex-wrap:wrap;gap:6px}
+.work .meta span{font-size:11px;color:var(--sub);border:1px solid var(--line2);border-radius:2px;padding:0 8px}
+.work .state{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.art-aster{background:radial-gradient(circle at 70% 40%,rgba(140,120,255,.35),transparent 55%),#0b0b16;display:grid;place-items:center}
+.art-aster .page{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5;color:#d9d6ff;text-align:left;width:78%}
+.art-aster .page em{font-style:normal;border-bottom:1px dashed #9a8cff}
+.art-aster .page small{display:block;font-family:var(--f-jp);font-size:11px;color:#8f89c8;margin-top:4px}
+.art-flash{background:#2a1f63;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff}
+.art-flash .d{font-family:var(--f-en);font-stretch:125%;font-weight:900;font-size:54px;line-height:1;letter-spacing:-.01em}
+.art-flash .d small{font-size:13px;font-weight:700;margin:0 8px 0 3px;font-family:var(--f-jp)}
+.art-flash .hp{margin-top:12px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.art-flash .hp i{display:block;width:63%;height:100%;background:linear-gradient(90deg,#e0553a,#f08a3a)}
+.art-mmg{background:#170d14;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,1fr);gap:6px;padding:18px 22px}
+.art-mmg b{border-radius:4px;background:#2a1724;border:1px solid rgba(255,255,255,.06)}
+.art-mmg b.k{background:#e8457f}.art-mmg b.y{background:#f0b23a}.art-mmg b.s{background:#3fb6a8}.art-mmg b.x{background:transparent;border:none}
+.art-myoz{background:#efece6;color:#111;display:flex;align-items:center;justify-content:center}
+.art-myoz span{font-family:var(--f-en);font-stretch:62%;font-weight:900;font-size:86px;letter-spacing:.14em;line-height:1}
+.art-myoz small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:10px;letter-spacing:.3em;color:#555}
+
+/* CHANNEL */
+.channel{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;padding-block:48px 0}
+.ch-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ch-head .who{display:flex;align-items:center;gap:12px}
+.ch-head svg{width:30px;height:30px;flex:none}
+.ch-head b{display:block;font-size:15px;line-height:1.3}
+.ch-head small{color:var(--sub);font-size:12px}
+.arrows{display:flex;gap:6px}
+.arrows button{width:40px;height:40px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.arrows button:hover{border-color:var(--ink)}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}
+.reel::-webkit-scrollbar{display:none}
+.vid{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:4px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.frame iframe,.frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.frame button{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer}
+.frame button::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#ff0033 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat;opacity:.92}
+.vid .cap{margin-top:10px;font-size:14px;font-weight:700}
+.empty{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:28px;background:linear-gradient(135deg,rgba(255,0,51,.10),transparent 60%),var(--bg2)}
+.empty b{font-size:18px}
+.empty span{color:var(--sub);font-size:13px}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots i{width:18px;height:2px;background:var(--line2)}
+.dots i.on{background:var(--ink)}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;padding-block:40px 96px;align-items:start}
+.about h3{margin:0;font-size:clamp(40px,6vw,72px);line-height:.9;font-weight:900}
+.about h3 small{display:block;font-size:16px;margin-top:14px;font-family:var(--f-jp);color:var(--sub);font-weight:500;text-transform:none;font-stretch:100%}
+.about .lead{margin:0;font-size:clamp(18px,2.2vw,24px);font-weight:700;line-height:1.6}
+.about dl{margin:28px 0 0;border-top:1px solid var(--line)}
+.about dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.about dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--dim);padding-top:3px}
+.about dd{margin:0}
+.social{display:inline-flex;align-items:center;gap:10px;margin-right:18px;font-weight:700}
+.social svg{width:22px;height:22px}
+.social:hover{text-decoration:underline;text-underline-offset:4px}
+.pause{font-size:11px;color:var(--sub);border:1px solid var(--line2);padding:0 6px;border-radius:2px;margin-left:2px;font-weight:400}
+
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--dim)}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .in{grid-template-columns:1fr;padding-block:64px 48px}
+  .feat{grid-template-columns:1fr;gap:28px;padding-block:48px}
+  .feat:nth-child(even) .visual{order:0}
+  .works{grid-template-columns:1fr}
+  .work,.work.wide{grid-column:auto}
+  .channel,.about{grid-template-columns:1fr}
+  .nav ul{gap:16px}
+  .head{flex-direction:column;align-items:flex-start;padding-block:64px 24px}
+}
+@media (max-width:520px){.nav ul li:nth-child(2){display:none}.about dl div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="メニュー"><div class="in">
+  <a class="brand en" href="#top"><span class="ring" aria-hidden="true"></span>Project Megami</a>
+  <ul><li><a href="#works">WORKS</a></li><li><a href="#channel">CHANNEL</a></li><li><a href="#about">ABOUT</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="halo" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <div class="label">Works of ROY — since 2021</div>
+      <h1 class="en"><span>Project</span><span class="g">Megami</span></h1>
+      <p class="copy">ゲーム、アプリ、服。<small>ジャンルを決めずに、欲しいものを作る。ROY（ロイ）の制作プロジェクトの一覧です。</small></p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<main>
+<section id="works">
+  <div class="in">
+    <div class="head">
+      <div><div class="label">Featured</div><h2 class="en">Works</h2></div>
+      <p>進行度は各プロジェクトの完成までの目安です。公開しているものは、そのままサイトを開けます。</p>
+    </div>
+    <div id="featured"></div>
+  </div>
+
+  <div class="in"><div class="head" style="padding-top:72px"><div><div class="label">In development</div><h2 class="en">More Projects</h2></div></div></div>
+  <div class="in" style="padding-left:0;padding-right:0"><div class="works" id="works-grid"></div></div>
+</section>
+
+<section id="channel">
+  <div class="in">
+    <div class="head"><div><div class="label">Streaming</div><h2 class="en">Channel</h2></div><p>2021年から YouTube と Twitch で配信しています。</p></div>
+    <div class="channel">
+      <div style="min-width:0">
+        <div class="ch-head">
+          <a class="who" href="https://www.youtube.com/@roy_megami" target="_blank" rel="noopener">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>
+            <span><b>YouTube</b><small>@roy_megami ・ ロイ</small></span>
+          </a>
+          <div class="arrows"><button type="button" id="prev" aria-label="前の動画">←</button><button type="button" id="next" aria-label="次の動画">→</button></div>
+        </div>
+        <div class="reel" id="reel" tabindex="0" aria-label="動画（スワイプで切り替え）"></div>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div style="min-width:0">
+        <div class="ch-head">
+          <a class="who" href="https://www.twitch.tv/roy_megami" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 0 0 5v20h7v3h4l3-3h5l5-5V0z" fill="#9146ff"/><path d="M4 2h18v13l-4 4h-6l-3 3v-3H4z" fill="#fff"/><path d="M11 6h2v6h-2zm6 0h2v6h-2z" fill="#9146ff"/></svg>
+            <span><b>Twitch</b><small>roy_megami ・ 休止中</small></span>
+          </a>
+        </div>
+        <div id="clip"></div>
+        <div class="vid"><div class="cap">トップクリップ</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="in">
+    <div class="head"><div><div class="label">Profile</div><h2 class="en">About</h2></div></div>
+    <div class="about">
+      <h3 class="en">ROY<small>ロイ</small></h3>
+      <div>
+        <p class="lead">ゲーム、アプリ、服。<br>ジャンルを決めずに、欲しいものを作る人。</p>
+        <dl>
+          <div><dt>MAKING</dt><dd>ゲーム / Webサービス / Minecraft / ファッション</dd></div>
+          <div><dt>STREAMING</dt><dd>YouTube・Twitch（2021年〜）</dd></div>
+          <div><dt>LINKS</dt><dd>
+            <a class="social" href="https://www.youtube.com/@roy_megami" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>@roy_megami</a>
+            <a class="social" href="https://www.twitch.tv/roy_megami" target="_blank" rel="noopener"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 0 0 5v20h7v3h4l3-3h5l5-5V0z" fill="#9146ff"/><path d="M4 2h18v13l-4 4h-6l-3 3v-3H4z" fill="#fff"/><path d="M11 6h2v6h-2zm6 0h2v6h-2z" fill="#9146ff"/></svg>roy_megami <span class="pause">休止中</span></a>
+          </dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span class="en" style="font-size:12px">Project Megami</span><span>© ROY</span></div></footer>
+
+<script>
+/* ===== ここを直せば反映される ===== */
+const FEATURED = [
+  {name:"BOWFLIT", sub:"BOWFLIT ─空弦─ ／ Minecraft 統合版 弓PvP", c:"#a24bff", pct:70, tag:"MINECRAFT BEDROCK",
+   img:"assets/shot-bowflit.jpg",
+   desc:"多様な固有能力（ユニーク）、高低差のあるマップ、特殊アクション。それらを重ねて撃ち合う、たった2発で脱落するシビアな弓PvP。最後の1人が勝ち。",
+   spec:[["Genre","弓PvP / バトルロイヤル"],["Rule","2発で脱落・最後の1人"],["Uniques","18体"],["Platform","Minecraft 統合版"]],
+   links:[["公式サイト","https://roytaroo.github.io/bowflit-site/",1],["公式Wiki","https://roytaroo.github.io/bowflit-site/wiki/"]]},
+  {name:"忘れ物センター", jp:1, sub:"ホラーゲーム", c:"#5fae8c", pct:70, tag:"HORROR GAME", lost:1,
+   desc:"駅の忘れ物センターで働く男が主人公のホラーゲーム。持ち主の分からない落とし物に囲まれた、閉ざされた夜の窓口が舞台。制作には一部 Meshy を使用しています。",
+   spec:[["Genre","ホラー"],["Stage","駅の忘れ物センター"],["Tools","Meshy（一部）"],["Status","制作中"]],
+   links:[]},
+  {name:"まよナビ", jp:1, sub:"迷わない攻略サイト", c:"#e0a92a", pct:55, tag:"WEB / GAME GUIDE",
+   img:"assets/shot-mayonavi.jpg", img2:"assets/shot-mayonavi-ck.jpg",
+   desc:"迷わないためのゲーム攻略サイト。いまの進み具合から「次にやること」がその場で示されます。第1弾は CORE KEEPER。全モンスター・アイテムの図鑑、ワールドマップ、料理シミュレーターも。",
+   spec:[["Game #1","CORE KEEPER"],["Navi","次にやることを表示"],["Database","モンスター・アイテム図鑑"],["Tools","マップ・料理シミュレーター"]],
+   links:[["サイトを開く","https://roytaroo.github.io/kouryaku/mayonavi/",1]]},
+];
+const WORKS = [
+  {name:"ASTER I", sub:"英語で読むRPG", c:"#8f7bff", pct:80, wide:1, art:"aster",
+   desc:"全編英語。いつでも翻訳でき、文章のポイントを押さえながら進められる新感覚RPG。ゲームはクラシック寄りで、ストーリーのテーマは「記憶」。即時翻訳つきのブラウザ英語小説版も制作中。",
+   meta:["RPG","全編英語","テーマ: 記憶","FLASH PASS 内で動作"]},
+  {name:"FLASH PASS", sub:"受験勉強サイト（旧名: 攻略・受験編）", c:"#5a7cf0", pct:70, wide:1, art:"flash",
+   desc:"受験勉強のためのWebサービス。合格までの勉強時間を「ボスのHP」として削っていく仕組みなど、ほかの受験アプリに無い機能を詰め込んでいます。将来は一般公開の予定。",
+   meta:["Web","受験","一般公開予定"]},
+  {name:"megami MMG", sub:"すごろく型パーティゲーム", c:"#e8457f", pct:65, art:"mmg",
+   desc:"多種多様なミニゲームを、ギミックだらけのすごろく盤で遊ぶパーティゲーム。",
+   meta:["Minecraft","ミニゲーム","パーティ"]},
+  {name:"DIEMORT", sub:"ドット絵2Dサバイバル", c:"#e07a3a", pct:30, art:"img", img:"assets/diemort-dusk.jpg",
+   desc:"日が進むごとに敵が強くなる、ドット絵の2Dサバイバル。掘って、作って、建てて、夜ごとの襲撃をしのぐ。",
+   meta:["2D","サバイバル","Unity"]},
+  {name:"MYOZ", sub:"ファッションブランド", c:"#d8d2c4", pct:20, art:"myoz",
+   desc:"Make Your Own Zone の頭文字。2027年夏に立ち上げ予定のファッションブランド。",
+   meta:["Fashion","2027 Summer"]},
+];
+/* YouTube: 動画のURL(youtu.be/… や watch?v=…)を入れると並ぶ。Twitch: クリップのURL */
+const YT_VIDEOS = [
+  // {url:"https://youtu.be/XXXXXXXXXXX", title:"動画のタイトル"},
+];
+const TWITCH_CLIP = ""; // 例: "https://www.twitch.tv/roy_megami/clip/XXXX"
+/* ================================== */
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ARROW='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2h8v8M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const PHASES=["企画","制作","仕上げ","公開"];
+function prog(p,c){
+  const idx=Math.min(3,Math.floor(p/25));
+  return `<div class="prog" style="--c:${c}">
+    <div class="top"><span class="label">Progress</span><span class="pct">${p}<small>%</small></span></div>
+    <div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" style="--p:${p}%"><i></i></div>
+    <div class="phases">${PHASES.map((t,i)=>`<span class="${i<idx?"on":i==idx?"now":""}">${t}</span>`).join("")}</div>
+  </div>`;
+}
+
+document.getElementById("featured").innerHTML=FEATURED.map((f,i)=>`
+<article class="feat" style="--c:${f.c}">
+  <div class="visual ${f.lost?"lost":""}">
+    ${f.lost?`<div class="ticket" aria-hidden="true"><div class="t1"><span>遺失物 預り票</span><span>No. 0417</span></div><div class="t2">忘れ物センター</div><div class="t3">品名：不明<br>拾得場所：終電後のホーム<br>持ち主：まだ現れていない</div><div class="stamp">保管中</div></div>`
+      :`<img class="shot" src="${f.img}" alt="${esc(f.name)} のサイト画面" loading="lazy">${f.img2?`<img class="sub-shot" src="${f.img2}" alt="" loading="lazy">`:""}`}
+    <span class="tag">${f.tag}</span>
+  </div>
+  <div class="info">
+    <div class="no"><i></i><span class="label">${String(i+1).padStart(2,"0")} / Featured</span></div>
+    <h3 class="${f.jp?"":"en"}">${esc(f.name)}<small>${esc(f.sub)}</small></h3>
+    <p>${esc(f.desc)}</p>
+    ${prog(f.pct,f.c)}
+    <dl class="spec">${f.spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <div class="actions">${f.links.length?f.links.map(([t,u,m])=>`<a class="btn ${m?"primary":""}" href="${u}" target="_blank" rel="noopener">${t}${ARROW}</a>`).join(""):`<span class="note">COMING SOON</span>`}</div>
+  </div>
+</article>`).join("");
+
+function art(w){
+  if(w.art=="img")return `<img src="${w.img}" alt="" loading="lazy">`;
+  if(w.art=="aster")return `<div class="art-aster" style="height:100%"><div class="page">“I can't remember <em>who I was</em> before the rain.”<small>雨の前の自分が、思い出せない。</small></div></div>`;
+  if(w.art=="flash")return `<div class="art-flash" style="height:100%"><div class="d">1,612<small>時間</small></div><div class="hp"><i></i></div></div>`;
+  if(w.art=="mmg"){const m="xkbybsbkbbybxsbbkbysbbbk";return `<div class="art-mmg" style="height:100%">${[...m].map(ch=>`<b class="${ch}"></b>`).join("")}</div>`}
+  if(w.art=="myoz")return `<div class="art-myoz" style="height:100%"><span>MYOZ</span><small>MAKE YOUR OWN ZONE</small></div>`;
+  return "";
+}
+document.getElementById("works-grid").innerHTML=WORKS.map(w=>`
+<article class="work ${w.wide?"wide":""}" style="--c:${w.c}">
+  <div class="art" aria-hidden="true">${art(w)}</div>
+  <h3 class="en">${esc(w.name)}<small>${esc(w.sub)}</small></h3>
+  <p>${esc(w.desc)}</p>
+  <div class="meta">${w.meta.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  ${prog(w.pct,w.c)}
+</article>`).join("");
+
+const all=[...FEATURED,...WORKS];
+document.getElementById("facts").innerHTML=[
+  [all.length,"プロジェクト"],
+  [FEATURED.filter(f=>f.links.length).length,"公開中のサイト"],
+  ["2021","配信スタート"],
+  ["2027","MYOZ 始動予定"],
+].map(([b,s])=>`<div><span>${s}</span><b>${b}</b></div>`).join("");
+
+/* YouTube */
+const ytId=u=>(u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1];
+const reel=document.getElementById("reel"),dots=document.getElementById("dots");
+const vids=YT_VIDEOS.map(v=>({...v,id:ytId(v.url)})).filter(v=>v.id);
+if(vids.length){
+  reel.innerHTML=vids.map(v=>`<div class="vid"><div class="frame"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><button type="button" data-id="${v.id}" aria-label="${esc(v.title||"動画")}を再生"></button></div><div class="cap">${esc(v.title||"")}</div></div>`).join("");
+  reel.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;
+    b.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;});
+}else{
+  reel.innerHTML=`<div class="vid"><a class="frame empty" href="https://www.youtube.com/@roy_megami/videos" target="_blank" rel="noopener"><b>YouTube チャンネル</b><span>配信のアーカイブと動画は @roy_megami で見られます。</span><span class="btn" style="color:var(--ink)">チャンネルを開く${ARROW}</span></a></div>`;
+}
+const items=[...reel.children];
+dots.innerHTML=items.length>1?"<i></i>".repeat(items.length):"";
+document.querySelector(".arrows").hidden=items.length<2;
+let cur=0;
+const mark=()=>[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==cur));mark();
+const go=i=>{cur=(i+items.length)%items.length;reel.scrollTo({left:cur*reel.clientWidth,behavior:"smooth"});mark()};
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+reel.addEventListener("scroll",()=>{const n=Math.round(reel.scrollLeft/reel.clientWidth);if(n!=cur){cur=n;mark()}},{passive:true});
+reel.addEventListener("keydown",e=>{if(e.key=="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key=="ArrowLeft"){e.preventDefault();go(cur-1)}});
+
+/* Twitch クリップ(parent はこのサイトのドメイン) */
+const slug=(TWITCH_CLIP.match(/(?:clip\/|clips\.twitch\.tv\/)([\w-]+)/)||[])[1];
+document.getElementById("clip").innerHTML=slug
+  ?`<div class="frame"><iframe src="https://clips.twitch.tv/embed?clip=${slug}&parent=${location.hostname}&autoplay=false" title="Twitch クリップ" allowfullscreen></iframe></div>`
+  :`<a class="frame empty" style="background:linear-gradient(135deg,rgba(145,70,255,.16),transparent 60%),var(--bg2)" href="https://www.twitch.tv/roy_megami/clips?filter=clips&range=all" target="_blank" rel="noopener"><b>クリップ</b><span>Twitch のクリップ一覧を開きます。</span></a>`;
+</script>
+</body>
+</html>
