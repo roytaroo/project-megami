@@ -5,5 +5,7 @@
 - デザイン方針: だいきの既存サイト（BOWFLIT・FLASH PASS・まよナビ）に揃えた黒基調のスタジオ風。ポップ・お遊び要素（ルーレット、傾き、跳ねる飾り）はNGと言われた。
 - 並び: BOWFLIT → 忘れ物センター → まよナビ が上。FLASH PASS と ASTER I は個人用なのでリンクを出さない。
 - assets: BOWFLIT・まよナビは各サイトのスクショ（Playwright で撮影）、DIEMORT は gamemake/art/raw の夕焼け背景。忘れ物センターは素材が無いので CSS の遺失物札。
-- YouTube動画・Twitchクリップは URL 待ち（このクラウド環境は youtube/twitch に繋がらず取得できない）。Pages 上なら埋め込みが動く。
+- YouTube: `YT_VIDEOS` に @roy_megami の動画7本（RSS https://www.youtube.com/feeds/videos.xml?channel_id=UCqy-m6FZAu7RJ1dx6oh2R7w から。縦型の (Portrait) 版は除外）。環境 kouryaku に www.youtube.com / www.twitch.tv / gql.twitch.tv を許可済み。
+- Twitch トップクリップは未設定（公開ページはJS描画でスラッグが取れない）。だいきにクリップURLをもらって `TWITCH_CLIP` に入れる。
+- ロゴ: 忘れ物センター・FLASH PASS・VENUS PARTY（旧 megami MMG）・MYOZ は だいきから受け取った画像（assets/logo-*）。PROJECT MEGAMI のロゴはChatGPTに依頼中。
 - 直したら main に commit・push すれば Pages に反映される。

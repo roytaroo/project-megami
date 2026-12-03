@@ -108,12 +108,7 @@ section{scroll-margin-top:70px}
   repeating-linear-gradient(90deg,#0b0d0e 0 46px,#0e1112 46px 48px),#0b0d0e}
 .lost::before{content:"";position:absolute;left:8%;right:8%;top:10%;height:3px;background:#cfe8da;border-radius:2px;box-shadow:0 0 18px 4px rgba(190,230,210,.35),0 0 60px 20px rgba(190,230,210,.08);animation:flicker 7s infinite}
 @keyframes flicker{0%,91%,100%{opacity:1}92%{opacity:.25}93%{opacity:1}95%{opacity:.4}96%{opacity:1}}
-.ticket{position:relative;width:min(300px,72%);background:#e8e2d2;color:#2a2722;padding:20px 22px 18px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(0,0,0,.7);font-family:var(--f-jp)}
-.ticket::before{content:"";position:absolute;left:18px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#0b0d0e;box-shadow:inset 0 0 0 2px #b9b2a0}
-.ticket .t1{padding-left:24px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:#6d675b;border-bottom:1px solid #b9b2a0;padding-bottom:6px}
-.ticket .t2{padding-left:24px;font-size:24px;font-weight:900;letter-spacing:.12em;margin:10px 0 4px}
-.ticket .t3{padding-left:24px;font-size:11px;color:#6d675b;line-height:1.7}
-.ticket .stamp{position:absolute;right:14px;bottom:12px;border:2px solid #a83a32;color:#a83a32;font-size:11px;font-weight:900;padding:1px 6px;transform:rotate(8deg);letter-spacing:.1em;opacity:.85}
+.lost img{position:relative;width:min(440px,82%);filter:drop-shadow(0 24px 40px rgba(0,0,0,.8))}
 
 /* WORKS GRID */
 .works{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
@@ -132,17 +127,11 @@ section{scroll-margin-top:70px}
 .art-aster .page{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5;color:#d9d6ff;text-align:left;width:78%}
 .art-aster .page em{font-style:normal;border-bottom:1px dashed #9a8cff}
 .art-aster .page small{display:block;font-family:var(--f-jp);font-size:11px;color:#8f89c8;margin-top:4px}
-.art-flash{background:#2a1f63;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff}
-.art-flash .d{font-family:var(--f-en);font-stretch:125%;font-weight:900;font-size:54px;line-height:1;letter-spacing:-.01em}
-.art-flash .d small{font-size:13px;font-weight:700;margin:0 8px 0 3px;font-family:var(--f-jp)}
-.art-flash .hp{margin-top:12px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
-.art-flash .hp i{display:block;width:63%;height:100%;background:linear-gradient(90deg,#e0553a,#f08a3a)}
-.art-mmg{background:#170d14;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,1fr);gap:6px;padding:18px 22px}
-.art-mmg b{border-radius:4px;background:#2a1724;border:1px solid rgba(255,255,255,.06)}
-.art-mmg b.k{background:#e8457f}.art-mmg b.y{background:#f0b23a}.art-mmg b.s{background:#3fb6a8}.art-mmg b.x{background:transparent;border:none}
-.art-myoz{background:#efece6;color:#111;display:flex;align-items:center;justify-content:center}
-.art-myoz span{font-family:var(--f-en);font-stretch:62%;font-weight:900;font-size:86px;letter-spacing:.14em;line-height:1}
-.art-myoz small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:10px;letter-spacing:.3em;color:#555}
+.art-logo{height:100%;display:grid;grid-template:100%/100%;padding:14px 24px}
+.art-logo img{width:100%;height:100%;object-fit:contain;min-height:0}
+.art-flash{background:#000;padding:0}.art-flash img{object-fit:cover;transform:scale(.8)}
+.art-venus{background:radial-gradient(ellipse at 50% 60%,#3a1d5c,#140a20 75%)}
+.art-myoz{background:#fff;padding:28px 40px}
 
 /* CHANNEL */
 .channel{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;padding-block:48px 0}
@@ -293,7 +282,7 @@ const FEATURED = [
    desc:"多様な固有能力（ユニーク）、高低差のあるマップ、特殊アクション。それらを重ねて撃ち合う、たった2発で脱落するシビアな弓PvP。最後の1人が勝ち。",
    spec:[["Genre","弓PvP / バトルロイヤル"],["Rule","2発で脱落・最後の1人"],["Uniques","18体"],["Platform","Minecraft 統合版"]],
    links:[["公式サイト","https://roytaroo.github.io/bowflit-site/",1],["公式Wiki","https://roytaroo.github.io/bowflit-site/wiki/"]]},
-  {name:"忘れ物センター", jp:1, sub:"ホラーゲーム", c:"#5fae8c", pct:70, tag:"HORROR GAME", lost:1,
+  {name:"忘れ物センター", jp:1, sub:"ホラーゲーム", c:"#5fae8c", pct:70, tag:"HORROR GAME", lost:1, logo:"assets/logo-wasuremono.webp",
    desc:"駅の忘れ物センターで働く男が主人公のホラーゲーム。持ち主の分からない落とし物に囲まれた、閉ざされた夜の窓口が舞台。制作には一部 Meshy を使用しています。",
    spec:[["Genre","ホラー"],["Stage","駅の忘れ物センター"],["Tools","Meshy（一部）"],["Status","制作中"]],
    links:[]},
@@ -310,7 +299,7 @@ const WORKS = [
   {name:"FLASH PASS", sub:"受験勉強サイト（旧名: 攻略・受験編）", c:"#5a7cf0", pct:70, wide:1, art:"flash",
    desc:"受験勉強のためのWebサービス。合格までの勉強時間を「ボスのHP」として削っていく仕組みなど、ほかの受験アプリに無い機能を詰め込んでいます。将来は一般公開の予定。",
    meta:["Web","受験","一般公開予定"]},
-  {name:"megami MMG", sub:"すごろく型パーティゲーム", c:"#e8457f", pct:65, art:"mmg",
+  {name:"VENUS PARTY", sub:"すごろく型パーティゲーム", c:"#b45cf0", pct:65, art:"venus",
    desc:"多種多様なミニゲームを、ギミックだらけのすごろく盤で遊ぶパーティゲーム。",
    meta:["Minecraft","ミニゲーム","パーティ"]},
   {name:"DIEMORT", sub:"ドット絵2Dサバイバル", c:"#e07a3a", pct:30, art:"img", img:"assets/diemort-dusk.jpg",
@@ -322,7 +311,13 @@ const WORKS = [
 ];
 /* YouTube: 動画のURL(youtu.be/… や watch?v=…)を入れると並ぶ。Twitch: クリップのURL */
 const YT_VIDEOS = [
-  // {url:"https://youtu.be/XXXXXXXXXXX", title:"動画のタイトル"},
+  {url:"https://youtu.be/f6PTRWHo_dw", title:"【参加型】マイクラでミニゲームとかやります"},
+  {url:"https://youtu.be/tk8jso4m2oI", title:"【参加型マイクラ】週一開催 ICEBOW!!"},
+  {url:"https://youtu.be/impU4JmJNUY", title:"【参加型マイクラ】近くの人と話せる人狼"},
+  {url:"https://youtu.be/-QUo64cC8PM", title:"【参加型マイクラ配信】ICEBOW!!"},
+  {url:"https://youtu.be/OD_6OXG7V_A", title:"【参加型マイクラ】週一開催 ICEBOW!!"},
+  {url:"https://youtu.be/kn05aDOcXLo", title:"ミメシス"},
+  {url:"https://youtu.be/DHgAL7IFGu8", title:"【参加型マイクラ配信】配布ワールド色々やるよ"},
 ];
 const TWITCH_CLIP = ""; // 例: "https://www.twitch.tv/roy_megami/clip/XXXX"
 /* ================================== */
@@ -342,7 +337,7 @@ function prog(p,c){
 document.getElementById("featured").innerHTML=FEATURED.map((f,i)=>`
 <article class="feat" style="--c:${f.c}">
   <div class="visual ${f.lost?"lost":""}">
-    ${f.lost?`<div class="ticket" aria-hidden="true"><div class="t1"><span>遺失物 預り票</span><span>No. 0417</span></div><div class="t2">忘れ物センター</div><div class="t3">品名：不明<br>拾得場所：終電後のホーム<br>持ち主：まだ現れていない</div><div class="stamp">保管中</div></div>`
+    ${f.lost?`<img src="${f.logo}" alt="${esc(f.name)} ロゴ">`
       :`<img class="shot" src="${f.img}" alt="${esc(f.name)} のサイト画面" loading="lazy">${f.img2?`<img class="sub-shot" src="${f.img2}" alt="" loading="lazy">`:""}`}
     <span class="tag">${f.tag}</span>
   </div>
@@ -359,9 +354,9 @@ document.getElementById("featured").innerHTML=FEATURED.map((f,i)=>`
 function art(w){
   if(w.art=="img")return `<img src="${w.img}" alt="" loading="lazy">`;
   if(w.art=="aster")return `<div class="art-aster" style="height:100%"><div class="page">“I can't remember <em>who I was</em> before the rain.”<small>雨の前の自分が、思い出せない。</small></div></div>`;
-  if(w.art=="flash")return `<div class="art-flash" style="height:100%"><div class="d">1,612<small>時間</small></div><div class="hp"><i></i></div></div>`;
-  if(w.art=="mmg"){const m="xkbybsbkbbybxsbbkbysbbbk";return `<div class="art-mmg" style="height:100%">${[...m].map(ch=>`<b class="${ch}"></b>`).join("")}</div>`}
-  if(w.art=="myoz")return `<div class="art-myoz" style="height:100%"><span>MYOZ</span><small>MAKE YOUR OWN ZONE</small></div>`;
+  if(w.art=="flash")return `<div class="art-logo art-flash"><img src="assets/logo-flashpass.png" alt=""></div>`;
+  if(w.art=="venus")return `<div class="art-logo art-venus"><img src="assets/logo-venusparty.webp" alt=""></div>`;
+  if(w.art=="myoz")return `<div class="art-logo art-myoz"><img src="assets/logo-myoz.png" alt=""></div>`;
   return "";
 }
 document.getElementById("works-grid").innerHTML=WORKS.map(w=>`
