@@ -1,6 +1,6 @@
 # DAYPIRATES サイト(旧 PROJECT MEGAMI)引き継ぎメモ
 
-ユーザーは「だいき」、タメ口・日本語。使用量に厳しい(大きいファイルを丸ごと読まない、画像は1回だけ確認、大きい作業の前に一言聞く)。
+ユーザーは「だいき」。日本語のタメ口で、関西弁は使わない(標準語)。使用量に厳しい(大きいファイルを丸ごと読まない、画像は1回だけ確認、大きい作業の前に一言聞く)。
 
 ## ファイル
 - 本番: このリポジトリ(roytaroo/project-megami)の main を GitHub Pages で公開 → https://roytaroo.github.io/project-megami/ 。直したら main に commit・push で反映
