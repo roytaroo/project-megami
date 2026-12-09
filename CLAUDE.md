@@ -1,12 +1,30 @@
-# PROJECT MEGAMI（だいきのポートフォリオ）
+# DAYPIRATES サイト(旧 PROJECT MEGAMI)引き継ぎメモ
 
-- リポジトリ: roytaroo/project-megami（main を GitHub Pages で公開。URL: https://roytaroo.github.io/project-megami/）。プレビュー: https://claude.ai/artifact/3TenAh99JfYoFhMUhrVHXi
-- `index.html` 1ファイル＋`assets/`。内容は script 先頭の `FEATURED`（上の3作）/ `WORKS`（その他）/ `YT_VIDEOS` / `TWITCH_CLIP` を直す。
-- デザイン方針: だいきの既存サイト（BOWFLIT・FLASH PASS・まよナビ）に揃えた黒基調のスタジオ風。ポップ・お遊び要素（ルーレット、傾き、跳ねる飾り）はNGと言われた。
-- 並び: BOWFLIT → 忘れ物センター → まよナビ が上。FLASH PASS と ASTER I は個人用なのでリンクを出さない。
-- assets: BOWFLIT・まよナビは各サイトのスクショ（Playwright で撮影）、DIEMORT は gamemake/art/raw の夕焼け背景。忘れ物センターは素材が無いので CSS の遺失物札。
-- YouTube: `YT_VIDEOS` は投稿動画（/videos タブの6本、配信アーカイブは載せない）、`YT_SHORTS` は再生数の多いショート4本。一覧は www.youtube.com/@roy_megami/videos と /shorts のHTMLの ytInitialData から取れる（環境 kouryaku で youtube/twitch を許可済み）。
-- Twitch トップクリップは未設定（公開ページはJS描画でスラッグが取れない）。だいきにクリップURLをもらって `TWITCH_CLIP` に入れる。
-- ロゴ: 忘れ物センター・FLASH PASS・VENUS PARTY（旧 megami MMG）・MYOZ は だいきから受け取った画像（assets/logo-*）。PROJECT MEGAMI のロゴ（logo-megami.webp、金属調）とエンブレム（emblem.png・favicon.png）、ASTER I のロゴ（logo-aster.webp）、まよナビのアイコン（icon-mayonavi.png、迷える羊＋矢印）も受け取り済み。
-- 直したら main に commit・push すれば Pages に反映される。
-- 起動演出: 光の輪→MEGAMI→作品名を読み込む表示→幕が上がる（1タブ1回、タップで飛ばせる、動きを減らす設定なら出さない）。
+ユーザーは「だいき」、タメ口・日本語。使用量に厳しい(大きいファイルを丸ごと読まない、画像は1回だけ確認、大きい作業の前に一言聞く)。
+
+## ファイル
+- 本番: このリポジトリ(roytaroo/project-megami)の main を GitHub Pages で公開 → https://roytaroo.github.io/project-megami/ 。直したら main に commit・push で反映
+- 中身は `index.html` 1ファイル + `media/`(旧サイトの `assets/` は使っていない)
+- プレビュー用Artifact: https://claude.ai/artifact/TLqseUgAfLkhWhwWRzJ7KV(新しいmediaを足したら publish の `files` に入れる)
+- 画像は WebP・長辺1200px以内(縦長スマホ画面は幅760)にそろえる。重いと遅いと言われた
+
+## 構成
+- 上: 夜の美術館(`#mg-tour`)。WebGLの粒子の通路と、CSSの3D展示
+- 空の星座: `.mg-sky` canvasに `paintSky()` が描く。黄道星座7つ(展示1〜7 = いて/ふたご/おひつじ/おうし/おとめ/しし/さそり)。歩いても動かず、カメラの向きでだけ回る。目立たない背景扱い
+  - 星座絵は Stellarium の modern illustrations(Johan Meuris、Free Art License)の輪郭を点にしたもの。フッターにクレジットあり
+  - データを作るスクリプト: `scratchpad/sc2/build.py`(出力は zodiac.json)
+- 下: 作品一覧(`#works`、明るいクリーム地)。`buildWorks()` が展示DOMと `mg-library` のJSONから作る
+  - 各作品の画像は横スワイプ(`.wk-track`)。1枚だけの作品は `.wk-solo`。`W` 配列の `box`/`w` で画像サイズを揃える
+- フォント: Adobe Fonts のキット `zrh4yyb`(だいきのアカウント、許可ドメイン roytaroo.github.io と localhost)。roc-grotesk(500/900)・roc-grotesk-wide(900)・source-han-sans-cjk-ja(500/700/900)。CJKなのでJSの埋め込みコード(head先頭)。読み込めると `html.wf-active` が付く
+  - 読めない環境(Artifactのプレビューなど)では Google Fonts の Archivo / Zen Kaku Gothic New / M PLUS 1 Code / JetBrains Mono で表示される
+  - ドメインを足すときはキットの許可ドメインも足す(Adobeのツール font_update_kit)
+
+## 決まったこと・NG
+- 明朝体はNG。ボタンは箱にせず、下線つきの文字だけ。エントランスの看板・チケット・紫のAI配色はNG
+- 展示の絵の上を横スワイプ = 画像送り、それ以外の場所を横スワイプ = 部屋移動
+- ROYのアイコンのすぐ下の1行は削除済み
+
+## 保留
+- YouTubeのテレビ枠: だいきがChatGPTで生成する(プロンプトは会話で渡した)。届いたら、緑の画面部分の位置を測ってサムネを重ね、切り替えアニメを付ける
+- Adobe Fonts の見た目はまだ本番で目視確認していない(この環境からは use.typekit.net が見られない)
+- 忘れ物センターを載せるか(返事待ち)
