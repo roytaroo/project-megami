@@ -72,7 +72,7 @@
  </figure>
 <figure class="mg-mount" aria-labelledby="room-5" inert hidden>
   <div class="mg-light" aria-hidden="true"></div>
-  <div class="mg-frame"><button type="button" class="mg-piece"><img alt=""></button></div>
+  <div class="mg-frame"><button type="button" class="mg-piece"><canvas class="mg-roy" aria-hidden="true"></canvas><img alt=""></button></div>
   <figcaption class="mg-plate"><div class="mg-meta"><small>ROY · ライブ配信</small></div>
   <div class="mg-plate-head"><h2 id="room-5">TWITCH</h2></div>
   <p>ゲームを遊ぶ時間を、チャットと一緒に。配信と過去のクリップはチャンネルから。</p><div class="mg-actions"><a href="https://www.twitch.tv/roy_megami" target="_blank" rel="noopener noreferrer">配信チャンネル ↗</a><a href="https://www.twitch.tv/roy_megami/clips?filter=clips&amp;range=all" target="_blank" rel="noopener noreferrer">クリップ一覧 ↗</a></div></figcaption>
@@ -108,12 +108,11 @@
   </div>
 </section>
 <section id="works" class="wk" aria-labelledby="works-heading">
-  <header class="wk-top">
-    <div class="wk-eyebrow"><span class="lbl">Index</span><span class="lbl">05 Works + 1 Channel</span><span class="lbl">Since 2026</span></div>
-    <h2 id="works-heading" tabindex="-1"><span class="wk-giant" aria-hidden="true"><span style="--c:#5b2bff;--i:0;--r:-6deg">W</span><span style="--c:#1f5bff;--i:1;--r:4deg">O</span><span style="--c:#a8d61a;--i:2;--r:-3deg">R</span><span style="--c:#ff7ab8;--i:3;--r:7deg">K</span><span style="--c:#13152b;--i:4;--r:-5deg">S</span></span><span class="wk-jp">DAYPIRATESの作品</span></h2>
+  <header class="wk-top wk-in">
+    <h2 id="works-heading" tabindex="-1"><span>WORKS</span>DAYPIRATESの作品</h2>
     <ol class="wk-index" aria-label="作品"></ol>
   </header>
-  <div class="wk-list"></div>
+  <div class="wk-list wk-in"></div>
   <footer class="wk-foot">
     <img src="./media/daypirates.webp" width="1400" height="466" alt="DAYPIRATES" loading="lazy">
     <a class="wk-link is-light" href="#mg-tour">展示室へ戻る <span aria-hidden="true">↑</span></a>
@@ -528,170 +527,101 @@ function wipe(fn){
   @media(max-width:660px){#mg-tour .mg-room-title{font-size:clamp(17px,5.2cqw,28px);overflow-wrap:normal;word-break:keep-all}}
 html{scrollbar-gutter:stable}
 .wk{
-  --cream:#f3eee4; --ink:#121214; --blue:#2438ff;
+  --bg:#f3f2f7; --ink:#15151c; --sub:#62606e; --line:#15151c14;
   --jp:"source-han-sans-cjk-ja","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --lat:"roc-grotesk","Archivo","source-han-sans-cjk-ja","Zen Kaku Gothic New",sans-serif;
-  --wide:"roc-grotesk-wide","Archivo","roc-grotesk",sans-serif;
-  --mono:"JetBrains Mono","M PLUS 1 Code",monospace;
-  --ease:cubic-bezier(.22,.8,.2,1);
-  --gut:max(20px,(100% - 1200px) / 2);
-  --bg:var(--cream);
+  --ease:cubic-bezier(.22,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
   position:relative;background:var(--bg);color:var(--ink);overflow:clip;
-  transition:background-color 1s var(--ease);
-  font:500 16px/1.85 var(--jp);letter-spacing:.03em;font-synthesis:none;-webkit-font-smoothing:antialiased;
+  font:500 15px/1.8 var(--jp);letter-spacing:.03em;font-synthesis:none;-webkit-font-smoothing:antialiased;
 }
 .wk *,.wk *::before,.wk *::after{box-sizing:border-box}
-.wk :where(h2,h3,p,ol){margin:0}
+.wk :where(h2,h3,p,ul,ol){margin:0}
 .wk :where(p,h2,h3){word-break:auto-phrase;line-break:strict}
 .wk a{color:inherit;-webkit-tap-highlight-color:transparent}
-.wk :focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.wk .lbl{font:500 11px/1 var(--lat);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.wk :focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.wk-in{width:min(100% - 32px,1120px);margin-inline:auto}
 
-/* 冒頭: 作品の色で組んだ WORKS */
-.wk-top{position:relative;padding:clamp(56px,8vw,104px) var(--gut) clamp(56px,8vw,96px)}
-.wk-eyebrow{display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1.5px solid var(--ink)}
-.wk-top h2{margin-top:clamp(22px,3vw,40px)}
-.wk-giant{display:flex;width:max-content;font:900 clamp(60px,18vw,260px)/.8 var(--wide);font-stretch:125%;letter-spacing:-.045em;margin-inline:-.02em}
-.wk-giant span{display:block;color:var(--c);transform:translateY(calc((1 - var(--in,0)) * 40%)) rotate(calc((1 - var(--in,0)) * var(--r,0deg)));opacity:var(--in,0);
-  transition:transform 1.1s var(--ease) calc(var(--i) * 70ms),opacity .8s var(--ease) calc(var(--i) * 70ms)}
-.wk-top.is-in .wk-giant span{--in:1}
-@media (hover:hover){.wk-giant span:hover{transform:translateY(-8%) rotate(var(--r,0deg));transition-duration:.35s;transition-delay:0s}}
-.wk-jp{display:block;margin-top:clamp(18px,2.4vw,30px);font:900 clamp(22px,3vw,38px)/1.2 var(--jp);letter-spacing:.01em;font-feature-settings:"palt"}
-.wk-jp small{font:500 13px/1.6 var(--jp);letter-spacing:.06em;color:#5b574f;max-width:20em;text-align:right}
-.wk-index{list-style:none;padding:0;margin-top:clamp(36px,5vw,60px);border-top:1.5px solid var(--ink)}
-.wk-index a{position:relative;display:grid;grid-template-columns:3.4em minmax(0,1fr) auto 52px;align-items:center;gap:14px;padding:clamp(12px,1.6vw,18px) 8px;border-bottom:1px solid #12121426;text-decoration:none;isolation:isolate;overflow:hidden;transition:color .4s var(--ease)}
-.wk-index a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease)}
-.wk-index b{font:900 clamp(28px,4.6vw,60px)/1 var(--lat);letter-spacing:-.025em;font-feature-settings:"palt";transition:transform .55s var(--ease)}
-.wk-index .ic{width:52px;height:52px;border-radius:14px;background:var(--disc,#fff);display:grid;place-items:center;transition:transform .55s var(--ease);box-shadow:0 0 0 1px #0000000f}
-.wk-index .ic img{width:68%;height:68%;object-fit:contain}
-.wk-index .ic.is-face img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
-@media (hover:hover){
-  .wk-index a:hover{color:var(--on)}
-  .wk-index a:hover::before{transform:none}
-  .wk-index a:hover b{transform:translateX(12px)}
-  .wk-index a:hover .ic{transform:rotate(-10deg) scale(1.12)}
-}
-@media (max-width:640px){.wk-index a{grid-template-columns:2.6em minmax(0,1fr) 44px}.wk-index .cat{display:none}.wk-index .ic{width:44px;height:44px;border-radius:12px}.wk-jp{display:block}.wk-jp small{display:block;text-align:left;margin-top:10px}}
+/* 冒頭 */
+.wk-top{padding:clamp(64px,9vw,120px) 0 clamp(28px,4vw,48px)}
+.wk-top h2{font:900 clamp(34px,5.4vw,64px)/1.15 var(--jp);letter-spacing:-.01em;font-feature-settings:"palt"}
+.wk-top h2 span{display:block;font:500 13px/1 var(--lat);letter-spacing:.14em;color:var(--sub);margin-bottom:16px}
+.wk-index{list-style:none;padding:0;margin-top:clamp(22px,3vw,34px);display:flex;flex-wrap:wrap;gap:10px}
+.wk-index a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 6px;border-radius:99px;background:#fff;text-decoration:none;
+  font:800 14px/1 var(--jp);letter-spacing:.02em;box-shadow:0 1px 0 #fff inset,0 8px 20px -12px #2a245066,0 0 0 1px var(--line);transition:transform .45s var(--spring),box-shadow .3s}
+.wk-index img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:var(--c);padding:5px}
+.wk-index img.is-full{padding:0;object-fit:cover}
+@media (hover:hover){.wk-index a:hover{transform:translateY(-3px)}}
+.wk-index a:active{transform:scale(.95)}
 
-/* 作品ごとの章。背景は作品の色に変わる */
-.wk-work{position:relative;padding:clamp(70px,9vw,130px) 0 clamp(80px,10vw,150px);color:var(--on);scroll-margin-top:0}
-.wk-band{overflow:hidden;white-space:nowrap;pointer-events:none;user-select:none;line-height:.8}
-.wk-band span{display:inline-flex;gap:.25em;transform:translate3d(var(--bx,0),0,0);will-change:transform;font:900 clamp(84px,17vw,260px)/.8 var(--wide);font-stretch:125%;letter-spacing:-.04em}
-.wk-band b{font:inherit;color:var(--on)}
-.wk-band i{font:inherit;color:transparent;-webkit-text-stroke:clamp(1px,.18vw,2.5px) var(--on);opacity:.75}
-.wk-band em{font:inherit;font-style:normal;color:var(--acc,var(--on));font-size:.5em;align-self:center}
-.wk-in{width:calc(100% - 2 * var(--gut));margin:clamp(30px,4vw,56px) auto 0;display:grid;gap:clamp(26px,3vw,44px)}
-@media (min-width:900px){.wk-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;column-gap:clamp(40px,5vw,80px)}.wk-text{position:sticky;top:72px}}
-.wk-no{display:flex;align-items:center;gap:12px}
-.wk-no::after{content:"";height:1.5px;width:min(30%,120px);background:currentColor;opacity:.5}
-.wk-text h3{margin-top:16px;font:900 clamp(44px,5vw,76px)/.92 var(--lat);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
-.wk-text h3.is-jp{font-family:var(--jp);letter-spacing:-.02em;line-height:1}
-.wk-cat{display:inline-flex;margin-top:18px;padding:7px 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor;font:700 12px/1.2 var(--jp);letter-spacing:.06em}
-.wk-desc{margin-top:20px;font-size:clamp(15px,1.2vw,17px);line-height:1.95;max-width:27em;opacity:.9;text-wrap:pretty}
-.wk-links{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
-.wk-link{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--on);color:var(--c);font:800 14px/1 var(--jp);letter-spacing:.05em;text-decoration:none;transition:transform .35s var(--ease),background-color .3s}
-.wk-link span{display:inline-block;font-family:var(--lat);transition:transform .35s var(--ease)}
-.wk-link img{width:18px;height:18px}
+/* 作品カード: 丸みのある色の面に、作品の情報と画像をまとめる */
+.wk-list{display:grid;gap:clamp(18px,2.4vw,28px);padding-bottom:clamp(40px,6vw,80px)}
+.wk-card{--r:clamp(28px,3.4vw,44px);position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);color:var(--on);scroll-margin-top:16px;
+  background:
+    radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--c2) 90%,transparent),transparent 70%),
+    radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--c3) 85%,transparent),transparent 70%),
+    var(--c);
+  box-shadow:inset 0 1.5px 0 #ffffff59,inset 0 -1px 0 #0000001a,0 30px 60px -36px color-mix(in srgb,var(--c) 70%,#000)}
+.wk-card::before{content:"";position:absolute;z-index:-1;width:62%;aspect-ratio:1;right:-14%;top:-30%;border-radius:46% 54% 60% 40%/50% 42% 58% 50%;
+  background:radial-gradient(circle at 35% 35%,#ffffff42,#ffffff00 65%);animation:wk-blob 14s ease-in-out infinite alternate}
+@keyframes wk-blob{to{transform:translate(-6%,8%) rotate(24deg);border-radius:58% 42% 44% 56%/42% 58% 42% 58%}}
+.wk-body{display:grid;gap:18px;padding:clamp(24px,3.6vw,48px) clamp(22px,3.6vw,48px) 0}
+.wk-head{display:flex;align-items:center;gap:16px}
+.wk-icon{flex:none;width:clamp(64px,7vw,84px);aspect-ratio:1;border-radius:28%;background:var(--disc,#fff);display:grid;place-items:center;overflow:hidden;
+  box-shadow:inset 0 1px 0 #ffffff80,0 14px 26px -14px #0008}
+.wk-icon img{width:72%;height:72%;object-fit:contain}
+.wk-icon.is-full{background:none}.wk-icon.is-full img{width:100%;height:100%}
+.wk-cat{font:700 12px/1.3 var(--jp);letter-spacing:.06em;opacity:.8}
+.wk-card h3{margin-top:4px;font:900 clamp(30px,4.4vw,52px)/1 var(--lat);letter-spacing:-.025em;font-feature-settings:"palt"}
+.wk-card h3.is-jp{font-family:var(--jp);letter-spacing:-.01em}
+.wk-desc{max-width:34em;font-size:clamp(14px,1.2vw,16px);line-height:1.9;opacity:.92;text-wrap:pretty}
+.wk-links{display:flex;flex-wrap:wrap;gap:8px}
+.wk-link{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;text-decoration:none;font:800 14px/1 var(--jp);letter-spacing:.04em;
+  background:var(--on);color:var(--c);box-shadow:inset 0 1px 0 #ffffff80,0 10px 20px -12px #0009;transition:transform .45s var(--spring),background-color .25s}
 .wk .wk-link{color:var(--c)}
-.wk .wk-link.is-sub{color:inherit}
-.wk-link.is-sub{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
-.wk-link:active{transform:scale(.95)}
-@media (hover:hover){.wk-link:hover{transform:translateY(-3px)}.wk-link:hover span{transform:translate(3px,-3px)}.wk-link[data-visit]:hover span{transform:translateY(-4px)}}
+.wk .wk-link.is-sub{background:color-mix(in srgb,var(--on) 16%,transparent);color:var(--on);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on) 30%,transparent)}
+.wk-link span{font-family:var(--lat)}
+.wk-link img{width:18px;height:18px}
+@media (hover:hover){.wk-link:hover{transform:translateY(-2px) scale(1.03)}}
+.wk-link:active{transform:scale(.94)}
 
-/* 表紙: 下から開く */
-.wk-visual{position:relative}
-.wk-cover{--r:clamp(18px,2vw,30px);margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#0000001a;
-  clip-path:inset(calc((1 - var(--p,1)) * 100%) 0 0 0 round var(--r));box-shadow:0 50px 70px -50px #000a}
-.wk-cover img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - var(--p,1) * .18))}
-.wk-cover.is-logo{background:#fff}
-.wk-cover.is-logo img{object-fit:contain;padding:4% 8%;animation:wk-bob 4.5s ease-in-out infinite}
-@keyframes wk-bob{50%{transform:translateY(-3%) rotate(-2deg)}}
-/* 回るステッカー */
-.wk-sticker{position:absolute;z-index:3;right:clamp(-10px,-1vw,0px);top:calc(-1 * clamp(42px,5vw,64px));width:clamp(104px,11vw,148px);aspect-ratio:1;border-radius:50%;background:var(--on);color:var(--c);
-  box-shadow:0 18px 30px -16px #0009;transform:rotate(calc(var(--spin,0) * 1deg)) scale(var(--pop,1));transition:transform .2s linear}
-.wk-sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:wk-spin 18s linear infinite}
-.wk-sticker text{font:800 11.5px var(--lat);letter-spacing:.2em;fill:currentColor;text-transform:uppercase}
-.wk-sticker .disc{position:absolute;inset:25%;border-radius:50%;background:var(--disc,#fff);display:grid;place-items:center;box-shadow:0 0 0 2px var(--c)}
-.wk-sticker .disc img{width:66%;height:66%;object-fit:contain}
-@keyframes wk-spin{to{rotate:360deg}}
-@media (max-width:899px){.wk-sticker{right:10px;top:-52px;width:100px}.wk-sticker text{font-size:12.5px}}
-
-/* 画像の列: 端から端まで。高さは種類ごとにそろえる */
-.wk-shots{position:relative;margin-top:clamp(40px,5vw,72px);min-width:0;--h:clamp(260px,62vw,440px);--hp:clamp(400px,118vw,580px)}
-.wk-track{display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);
-  padding:12px var(--gut) 34px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+/* 画像: 高さをそろえて横に並べる */
+.wk-shots{position:relative;margin-top:clamp(22px,3vw,34px);--h:clamp(220px,58vw,380px)}
+.wk-track{display:flex;align-items:flex-end;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;
+  padding:0 clamp(22px,3.6vw,48px) clamp(22px,3.6vw,44px);scroll-padding-inline:clamp(22px,3.6vw,48px)}
 .wk-track::-webkit-scrollbar{display:none}
 .wk-track.is-drag{cursor:grabbing;scroll-snap-type:none}
-.wk-track figure{flex:none;margin:0;scroll-snap-align:start;position:relative;
-  transform:translateY(calc((1 - var(--p,1)) * 60px)) rotate(calc((1 - var(--p,1)) * var(--tilt,2deg)));opacity:calc(.2 + var(--p,1) * .8)}
-.wk-track figure:nth-child(even){--tilt:-2deg}
-.wk-track img{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-/* ブラウザの枠 */
-.is-browser figure{height:var(--h);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 50px -34px #000b,0 0 0 1px #0000001a;display:flex;flex-direction:column}
-.is-browser .bar{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#ececec;border-bottom:1px solid #0000001a}
-.is-browser .bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
-.is-browser .bar i+i{background:#febc2e}.is-browser .bar i+i+i{background:#28c840}
-.is-browser .bar span{margin-left:10px;flex:1;max-width:240px;height:18px;border-radius:9px;background:#fff;font:500 10px/18px var(--mono);color:#777;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
-.is-browser img{height:calc(var(--h) - 30px);width:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:top}
-/* スマホの枠 */
-.is-phones figure{height:var(--hp);aspect-ratio:var(--ar);padding:7px;border-radius:40px;background:#0d0d10;box-shadow:0 34px 50px -30px #000c,inset 0 0 0 1.5px #ffffff2e}
-.is-phones img{width:100%;height:100%;border-radius:33px;object-fit:cover;object-position:top}
-.wk-count{width:calc(100% - 2 * var(--gut));margin:0 auto;display:flex;align-items:center;gap:16px;color:inherit}
-.wk-count .n{min-width:5.5em}
-.wk-count .bar{flex:1;max-width:220px;height:2px;background:color-mix(in srgb,currentColor 22%,transparent);position:relative;overflow:hidden;border-radius:2px}
-.wk-count .bar i{position:absolute;inset:0 auto 0 0;width:var(--w,20%);transform:translateX(calc(var(--x,0) * 100%));background:currentColor;transition:transform .45s var(--ease)}
-.wk-count button{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font:500 16px/1 var(--lat);transition:background-color .25s,color .25s,transform .2s}
-.wk-count button:active{transform:scale(.9)}
-@media (hover:hover){.wk-count button:not(:disabled):hover{background:var(--on);color:var(--c)}}
-.wk-count button:disabled{opacity:.25;cursor:default}
-.wk-count .hint{margin-left:auto;opacity:.6}
-@media (hover:none){.wk-count button{display:none}}
-@media (min-width:900px){.wk-shots{--h:440px;--hp:580px}}
-
-/* 左下の進み具合 */
-.wk-prog{position:fixed;z-index:30;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:99px;
-  background:var(--on,#111);color:var(--c,#fff);pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .4s var(--ease),transform .5s var(--ease),background-color .6s,color .6s;box-shadow:0 12px 24px -14px #0009}
-.wk-prog.is-on{opacity:1;transform:none}
-.wk-prog .ic{width:34px;height:34px;border-radius:50%;background:var(--disc,#fff);display:grid;place-items:center;overflow:hidden}
-.wk-prog .ic img{width:68%;height:68%;object-fit:contain}
-.wk-prog .no{font:600 12px/1 var(--mono);letter-spacing:.04em}
-.wk-prog .no i{font-style:normal;opacity:.55}
-.wk-prog b{font:900 14px/1 var(--lat);letter-spacing:.02em}
-.wk-prog .meter{width:44px;height:2px;border-radius:2px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}
-.wk-prog .meter i{display:block;height:100%;width:100%;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--m,0))}
-@media (max-width:420px){.wk-prog .meter{display:none}}
+.wk-track figure{flex:none;margin:0;height:var(--h);aspect-ratio:var(--ar,16/10);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:#0000001f;
+  box-shadow:inset 0 0 0 1px #ffffff2e,0 18px 34px -22px #000b}
+.wk-track figure.is-phone{--ar:9/19.5;border-radius:26px}
+.wk-track img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.wk-track figure.is-wide img{object-position:center}
+.wk-dots{position:absolute;right:clamp(22px,3.6vw,48px);top:calc(-1 * clamp(22px,3vw,34px) - 2px);transform:translateY(-100%);display:flex;align-items:center;gap:6px}
+.wk-dots i{width:7px;height:7px;border-radius:99px;background:currentColor;opacity:.3;transition:width .35s var(--ease),opacity .3s}
+.wk-dots i.is-on{width:22px;opacity:.95}
+@media (min-width:900px){.wk-shots{--h:380px}}
 
 /* ROY */
-.wk-roy{position:relative;margin-top:clamp(40px,8vw,100px);padding:0 20px clamp(70px,9vw,120px);color:#fff;isolation:isolate;text-align:center;overflow:clip}
-.wk-roy::before{content:"";position:absolute;z-index:-1;left:50%;top:clamp(150px,22vw,250px);width:max(170vw,1500px);aspect-ratio:1;border-radius:50%;background:var(--blue);transform:translateX(-50%) scale(calc(.6 + var(--p,1) * .4));transform-origin:50% 0}
-.wk-roy-face{display:block;width:min(96vw,620px);margin:0 auto -1px;filter:drop-shadow(0 30px 40px #2438ff55);transform:translateY(calc((1 - var(--p,1)) * 90px)) rotate(calc((1 - var(--p,1)) * -6deg))}
-.wk-roy .lbl{display:block;margin-top:34px;opacity:.75}
-.wk-roy h3{font:900 clamp(72px,16vw,190px)/.85 var(--wide);font-stretch:125%;letter-spacing:-.04em;margin-top:12px}
-.wk-roy .wk-desc{margin:18px auto 0;color:#e6e9ff;opacity:1}
-.wk-roy .wk-links{justify-content:center}
-.wk-roy .wk-link{--c:var(--blue);--on:#fff}
-.wk-roy .wk-link.is-sub{color:#fff}
-.wk-vids{width:116vw;margin:clamp(44px,6vw,70px) 0 0 50%;transform:translateX(-50%) rotate(-3deg);overflow:hidden;padding:14px 0}
-.wk-vids-in{display:flex;gap:16px;width:max-content;animation:wk-marq 46s linear infinite}
-.wk-vids:hover .wk-vids-in{animation-play-state:paused}
-.wk-vids a{flex:none;display:block;width:clamp(230px,27vw,380px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 20px 30px -18px #000a;transition:transform .4s var(--ease)}
-.wk-vids a:nth-child(odd){transform:rotate(2deg) translateY(6px)}
+.wk-roy{--c:#2f45ff;--c2:#6f7dff;--c3:#1b2ad6;--on:#fff;margin-top:clamp(40px,6vw,70px);text-align:center;padding-top:clamp(120px,16vw,200px)}
+.wk-roy .wk-card{overflow:visible;padding:clamp(150px,18vw,230px) clamp(20px,4vw,48px) clamp(26px,4vw,48px)}
+.wk-roy .wk-card::before{display:none}
+.wk-roy-face{position:absolute;left:50%;top:0;width:min(72vw,380px);transform:translate(-50%,-52%);filter:drop-shadow(0 24px 30px #0006)}
+.wk-roy h3{font-size:clamp(52px,9vw,110px)}
+.wk-roy .wk-desc{margin:14px auto 0}
+.wk-roy .wk-links{justify-content:center;margin-top:20px}
+.wk-vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:clamp(24px,3vw,36px)}
+.wk-vids a{display:block;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff40,0 16px 28px -18px #000a;transition:transform .45s var(--spring)}
 .wk-vids img{width:100%;height:100%;object-fit:cover;display:block}
-@media (hover:hover){.wk-vids a:hover{transform:scale(1.06) rotate(-1deg)}}
-@keyframes wk-marq{to{transform:translateX(-50%)}}
+@media (hover:hover){.wk-vids a:hover{transform:translateY(-4px) scale(1.02)}}
+@media (min-width:900px){.wk-vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-.wk-foot{position:relative;z-index:1;padding:clamp(70px,9vw,110px) 20px max(40px,env(safe-area-inset-bottom));background:var(--ink);color:#fff;display:grid;justify-items:center;gap:26px;text-align:center}
-.wk-foot img{width:min(84%,620px);height:auto}
-.wk-foot .wk-link{--c:var(--ink);--on:#fff}
-.wk-foot p{font:700 11px/1 var(--lat);letter-spacing:.16em;color:#8d8a84}
-.wk-credit{font:500 10px/1.5 var(--jp);color:#6d6a64}
-.wk-js .wk-rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.wk-foot{padding:clamp(56px,8vw,96px) 20px max(36px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:22px;text-align:center}
+.wk-foot img{width:min(70%,420px);height:auto;filter:brightness(0) opacity(.85)}
+.wk-foot .wk-link{--c:#fff;--on:var(--ink)}
+.wk-foot p{font:700 11px/1 var(--lat);letter-spacing:.16em;color:var(--sub)}
+.wk-credit{font:500 10px/1.5 var(--jp);color:#9a98a4}
+.wk-js .wk-rv{opacity:0;transform:translateY(36px) scale(.98);transition:opacity .8s var(--ease),transform .9s var(--ease)}
 .wk-js .wk-rv.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .wk *{transition:none!important;animation:none!important}.wk-js .wk-rv{opacity:1;transform:none}
-  .wk-track figure,.wk-cover,.wk-roy,.wk-roy-face{--p:1!important}.wk-giant span{--in:1}.wk-band span{--bx:0!important}
-  .wk-vids{width:auto;margin-left:0;transform:none}.wk-vids-in{width:auto;flex-wrap:wrap;justify-content:center}.wk-vids-in [aria-hidden]{display:none}
-}
+@media (prefers-reduced-motion:reduce){.wk *{transition:none!important;animation:none!important}.wk-js .wk-rv{opacity:1;transform:none}}
 @media(max-width:660px){
   #mg-tour .mg-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
   #mg-tour .mg-room-title{max-width:none;overflow-wrap:anywhere}
@@ -762,6 +692,18 @@ html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){#mg-tour .mg-frame::before,#mg-tour .ch,#mg-tour .mg-no b span,#mg-tour .mg-plate *{animation:none!important}}
 
 
+
+/* ===== 展示の1ページ目は額縁なしでロゴ。TWITCHは粒子のROY ===== */
+#mg-tour#mg-tour .mg-mount:is([data-style=logo],[data-style=particles]) .mg-frame{padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+#mg-tour#mg-tour .mg-mount:is([data-style=logo],[data-style=particles]) .mg-frame::after,#mg-tour#mg-tour .mg-mount:is([data-style=logo],[data-style=particles]) .mg-frame::before{display:none}
+#mg-tour#mg-tour .mg-mount[data-style=logo] .mg-piece{width:auto;aspect-ratio:auto;display:block;margin-inline:auto}
+#mg-tour#mg-tour .mg-mount[data-style=logo] .mg-frame img{width:min(calc(var(--height) * .3),240px);height:auto;max-width:none;max-height:none;padding:0;object-fit:contain;
+  filter:drop-shadow(0 22px 36px #000c) drop-shadow(0 0 50px rgb(var(--exhibit-light,174 151 114)/.35));animation:mg-float 6s ease-in-out infinite}
+@keyframes mg-float{50%{transform:translateY(-10px)}}
+#mg-tour .mg-roy{display:none}
+#mg-tour#mg-tour .mg-mount[data-style=particles] .mg-roy{display:block;width:min(calc(var(--height) * .52),440px);aspect-ratio:1}
+#mg-tour#mg-tour .mg-mount[data-style=particles] .mg-frame img{display:none}
+@media (prefers-reduced-motion:reduce){#mg-tour .mg-mount[data-style=logo] .mg-frame img{animation:none}}
 /* ===== 入口: 奥の巨大文字 ===== */
 #mg-tour .mg-giant{position:absolute;left:0;right:0;top:clamp(90px,17%,170px);overflow:hidden;white-space:nowrap;pointer-events:none;opacity:var(--intro,1)}
 #mg-tour .mg-giant span{display:inline-block;font:900 clamp(90px,15vw,240px)/.86 "roc-grotesk-wide","Archivo",sans-serif;font-stretch:125%;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px #d9c39a3d;animation:mg-giant 70s linear infinite}
@@ -775,7 +717,7 @@ html{scrollbar-gutter:stable}
 .dp-wipe.is-on{transform:none}.dp-wipe.is-on img{opacity:1;transition-delay:.2s}
 .dp-wipe.is-off{transform:translateY(-100%)}
 </style>
-<script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/room-3-1.webp","cap":"タイトルバナー","style":"wide","url":""},{"src":"./media/room-3-2.webp","cap":"公式サイト","style":"screen","url":""},{"src":"./media/room-3-3.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":""},{"src":"./media/room-3-4.webp","cap":"キャラクター図鑑","style":"screen","url":""},{"src":"./media/room-3-5.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":""},{"src":"./media/room-3-6.webp","cap":"4種類のキャラコン","style":"screen","url":""},{"src":"./media/room-3-7.webp","cap":"動くマント","style":"screen","url":""},{"src":"./media/room-3-8.webp","cap":"実績と熟練度バッジ","style":"screen","url":""},{"src":"./media/room-3-9.webp","cap":"相性とテクニック","style":"screen","url":""}],[{"src":"./media/room-1-1.webp","cap":"FLASHPASS","style":"wide","url":""},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":""},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":""},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":""},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":""}],[{"src":"./media/room-5-1.webp","cap":"迷路の入口","style":"wide","url":""},{"src":"./media/room-5-2.webp","cap":"ボス図鑑","style":"screen","url":""},{"src":"./media/room-5-3.webp","cap":"グラーチのドロップ","style":"screen","url":""},{"src":"./media/room-5-4.webp","cap":"ワールドマップ · 沈んだ海","style":"screen","url":""},{"src":"./media/room-5-5.webp","cap":"料理シミュレーター","style":"screen","url":""},{"src":"./media/room-5-6.webp","cap":"進行度と次の目標","style":"screen","url":""},{"src":"./media/room-5-7.webp","cap":"モンスター図鑑","style":"screen","url":""},{"src":"./media/room-5-8.webp","cap":"防具のセット効果","style":"screen","url":""},{"src":"./media/room-5-9.webp","cap":"アクセサリー","style":"screen","url":""},{"src":"./media/room-5-10.webp","cap":"モンスターの詳細","style":"screen","url":""},{"src":"./media/room-5-11.webp","cap":"アイテムの入手先","style":"screen","url":""},{"src":"./media/room-5-12.webp","cap":"スキルツリー","style":"screen","url":""}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ"},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw"},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA"},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4"}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"portrait","url":""}]],"sting":"./media/stinger.webp"}</script>
+<script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/mark-bowflit.webp","cap":"BOWFLIT","style":"logo","url":""},{"src":"./media/room-3-1.webp","cap":"タイトルバナー","style":"wide","url":""},{"src":"./media/room-3-2.webp","cap":"公式サイト","style":"screen","url":""},{"src":"./media/room-3-3.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":""},{"src":"./media/room-3-4.webp","cap":"キャラクター図鑑","style":"screen","url":""},{"src":"./media/room-3-5.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":""},{"src":"./media/room-3-6.webp","cap":"4種類のキャラコン","style":"screen","url":""},{"src":"./media/room-3-7.webp","cap":"動くマント","style":"screen","url":""},{"src":"./media/room-3-8.webp","cap":"実績と熟練度バッジ","style":"screen","url":""},{"src":"./media/room-3-9.webp","cap":"相性とテクニック","style":"screen","url":""}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":""},{"src":"./media/room-1-1.webp","cap":"FLASHPASS","style":"wide","url":""},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":""},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":""},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":""},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":""}],[{"src":"./media/icon-mayonavi.webp","cap":"まよナビ","style":"logo","url":""},{"src":"./media/room-5-1.webp","cap":"迷路の入口","style":"wide","url":""},{"src":"./media/room-5-2.webp","cap":"ボス図鑑","style":"screen","url":""},{"src":"./media/room-5-3.webp","cap":"グラーチのドロップ","style":"screen","url":""},{"src":"./media/room-5-4.webp","cap":"ワールドマップ · 沈んだ海","style":"screen","url":""},{"src":"./media/room-5-5.webp","cap":"料理シミュレーター","style":"screen","url":""},{"src":"./media/room-5-6.webp","cap":"進行度と次の目標","style":"screen","url":""},{"src":"./media/room-5-7.webp","cap":"モンスター図鑑","style":"screen","url":""},{"src":"./media/room-5-8.webp","cap":"防具のセット効果","style":"screen","url":""},{"src":"./media/room-5-9.webp","cap":"アクセサリー","style":"screen","url":""},{"src":"./media/room-5-10.webp","cap":"モンスターの詳細","style":"screen","url":""},{"src":"./media/room-5-11.webp","cap":"アイテムの入手先","style":"screen","url":""},{"src":"./media/room-5-12.webp","cap":"スキルツリー","style":"screen","url":""}],[{"src":"./media/mark-youtube.svg","cap":"YouTube チャンネル","style":"logo","url":"https://www.youtube.com/@roy_megami"},{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ"},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw"},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA"},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4"}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"particles","url":""}]],"sting":"./media/stinger.webp"}</script>
 <script>
 (() => {
   const tour = document.getElementById("mg-tour");
@@ -854,80 +796,58 @@ html{scrollbar-gutter:stable}
     const root=document.getElementById("works");
     const list=root.querySelector(".wk-list"), index=root.querySelector(".wk-index");
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-    const pad=i=>String(i).padStart(2,"0");
     const info=room=>{const m=mounts[room-1];return{cat:m.querySelector(".mg-meta small").textContent,desc:m.querySelector(".mg-plate p").textContent,links:[...m.querySelectorAll(".mg-actions a")]}};
-    // c=背景の色 on=文字の色 disc=アイコンの台 acc=帯の記号
+    // c=面の色 c2,c3=にじませる色 on=文字の色 disc=アイコンの台
     const W=[
-      {room:1,id:"bowflit",band:"BOWFLIT",tag:"GAME",c:"#5b2bff",on:"#fff",acc:"#d4f53c",disc:"#121214",icon:"mark-bowflit.webp",kind:"browser",ar:"1200/1010",url:"roytaroo.github.io/bowflit-site",cover:s=>s.find(x=>x.style==="wide"),pick:s=>s.filter(x=>x.style==="screen")},
-      {room:2,id:"flashpass",band:"FLASHPASS",tag:"WEB APP",c:"#1f5bff",on:"#fff",acc:"#ffe03a",disc:"#fff",icon:"flashpass-icon.webp",kind:"phones",ar:"720/1561",cover:s=>s.find(x=>x.style==="wide"),pick:s=>s.filter(x=>x.style==="phone")},
-      {room:3,id:"mayonavi",band:"MAYONAVI",tag:"GUIDE",c:"#c6f03a",on:"#121214",acc:"#121214",disc:"#fff",icon:"icon-mayonavi.webp",kind:"browser",ar:"890/1078",url:"roytaroo.github.io/kouryaku/mayonavi",cover:s=>s.find(x=>x.style==="wide"),pick:s=>s.filter(x=>x.style==="screen")},
-      {room:0,name:"VENUS PARTY",d:{cat:"パーティーゲーム",desc:"すごろくとミニゲームを組み合わせたパーティーゲーム。",links:[]},slides:[{"src": "./media/venus-party.webp", "cap": "VENUS PARTY ロゴ", "style": "mark", "url": ""}],id:"venus",band:"VENUS PARTY",tag:"PARTY GAME",c:"#ff7ab8",on:"#121214",acc:"#fff",disc:"#121214",icon:"logo-venusparty.webp",logo:true,cover:s=>s[0],pick:()=>[]},
-      {room:0,name:"ASTER I",d:{cat:"全編英語のコマンドRPG",desc:"番号のない列車で、忘れられたものが集まる国へ。英語の会話をその場で訳せる、FLASH PASS内のコマンドRPG。",links:[]},slides:[{"src": "./media/room-2-1.webp", "cap": "記憶をめぐる旅", "style": "wide", "url": ""}, {"src": "./media/room-2-2.webp", "cap": "レンの会話と即時翻訳", "style": "phone", "url": ""}],id:"aster",band:"ASTER I",tag:"RPG",c:"#13152b",on:"#efeaff",acc:"#b8a6ff",disc:"#121214",icon:"logo-aster.webp",kind:"phones",ar:"720/1280",cover:s=>s.find(x=>x.style==="wide"),pick:s=>s.filter(x=>x.style==="phone")}
+      {room:1,id:"bowflit",c:"#6a3cff",c2:"#a77bff",c3:"#3a1fd1",on:"#fff",disc:"#16131f",icon:"mark-bowflit.webp",ar:"1200/1010"},
+      {room:2,id:"flashpass",c:"#2f6bff",c2:"#73b4ff",c3:"#5a4dff",on:"#fff",icon:"flashpass-icon.webp",full:true,ar:"1200/1010"},
+      {room:3,id:"mayonavi",c:"#bdf04a",c2:"#f1ff9a",c3:"#7fd83a",on:"#16180f",disc:"#fff",icon:"icon-mayonavi.webp",ar:"890/1078"},
+      {room:0,id:"venus",name:"VENUS PARTY",d:{cat:"パーティーゲーム",desc:"すごろくとミニゲームを組み合わせたパーティーゲーム。",links:[]},c:"#ff6fae",c2:"#ffb36b",c3:"#b86bff",on:"#fff",disc:"#fff",icon:"logo-venusparty.webp",slides:[{src:"./media/venus-party.webp",cap:"VENUS PARTY ロゴ",style:"wide"}]},
+      {room:0,id:"aster",name:"ASTER I",d:{cat:"全編英語のコマンドRPG",desc:"番号のない列車で、忘れられたものが集まる国へ。英語の会話をその場で訳せる、FLASH PASS内のコマンドRPG。",links:[]},c:"#262a5c",c2:"#5b4fa8",c3:"#121531",on:"#f1eeff",disc:"#121214",icon:"logo-aster.webp",slides:[{src:"./media/room-2-1.webp",cap:"記憶をめぐる旅",style:"wide"},{src:"./media/room-2-2.webp",cap:"レンの会話と即時翻訳",style:"phone"}]}
     ];
-    const total=W.length;
     const link=(href,label,cls,extra)=>'<a class="wk-link'+(cls||"")+'" href="'+esc(href)+'"'+(href.startsWith("#")?"":' target="_blank" rel="noopener noreferrer"')+(extra||"")+'>'+label+'</a>';
-    const sticker=(w,name)=>{const t=(name+" · "+w.tag+" · DAYPIRATES · ").toUpperCase();
-      return '<div class="wk-sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="wk-c-'+w.id+'" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#wk-c-'+w.id+'" textLength="279" lengthAdjust="spacing">'+esc(t)+'</textPath></text></svg><span class="disc"><img src="./media/'+w.icon+'" alt="" loading="lazy"></span></div>'};
-    W.forEach((w,n)=>{
-      const room=w.room, slides=w.slides||library.rooms[room-1], d=w.d||info(room), name=w.name||names[room];
-      const shots=w.pick(slides).filter(Boolean), cover=w.cover(slides);
+    W.forEach(w=>{
+      const room=w.room, d=w.d||info(room), name=w.name||names[room];
+      const slides=(w.slides||library.rooms[room-1]).filter(s=>s.style!=="logo"&&s.style!=="mark");
       const sec=document.createElement("article");
-      sec.className="wk-work";
+      sec.className="wk-card wk-rv";
       sec.id="w-"+w.id;
-      sec.dataset.n=n;
-      sec.style.cssText="--c:"+w.c+";--on:"+w.on+";--acc:"+w.acc+";--disc:"+w.disc;
+      sec.style.cssText="--c:"+w.c+";--c2:"+w.c2+";--c3:"+w.c3+";--on:"+w.on+";--disc:"+(w.disc||"#fff");
       sec.setAttribute("aria-labelledby","wt-"+w.id);
       const links=d.links.map((a,i)=>link(a.href,esc(a.textContent.replace(/\s*↗\s*$/,""))+' <span aria-hidden="true">↗</span>',i?" is-sub":"")).join("")
         +(room?link("#mg-tour",'展示室で見る <span aria-hidden="true">↑</span>'," is-sub",' data-visit="'+room+'"'):"");
-      const word='<b>'+esc(w.band)+'</b><em>✦</em><i>'+esc(w.band)+'</i><em>✦</em>';
-      const frame=s=>w.kind==="browser"
-        ?'<figure><div class="bar"><i></i><i></i><i></i><span>'+esc(w.url)+'</span></div><img src="'+esc(s.src)+'" alt="'+esc(s.cap)+'" loading="lazy" decoding="async" draggable="false"></figure>'
-        :'<figure><img src="'+esc(s.src)+'" alt="'+esc(s.cap)+'" loading="lazy" decoding="async" draggable="false"></figure>';
-      sec.innerHTML='<div class="wk-band" aria-hidden="true"><span>'+word.repeat(3)+'</span></div>'
-        +'<div class="wk-in"><div class="wk-text wk-rv"><p class="wk-no lbl">No.'+pad(n+1)+' / '+pad(total)+' — '+esc(w.tag)+'</p>'
-        +'<h3 id="wt-'+w.id+'"'+(/^[\x00-\x7f]+$/.test(name)?'':' class="is-jp"')+'>'+esc(name)+'</h3>'
-        +'<p class="wk-cat">'+esc(d.cat)+'</p><p class="wk-desc">'+esc(d.desc)+'</p><div class="wk-links">'+links+'</div></div>'
-        +'<div class="wk-visual">'+(cover?'<figure class="wk-cover'+(w.logo?" is-logo":"")+'"><img src="'+esc(cover.src)+'" alt="'+esc(cover.cap||name)+'" loading="lazy" decoding="async"></figure>':'')+sticker(w,name)+'</div></div>'
-        +(shots.length?'<div class="wk-shots is-'+w.kind+'" style="--ar:'+w.ar+'"><div class="wk-track">'+shots.map(frame).join("")+'</div>'
-          +(shots.length>1?'<div class="wk-count lbl"><span class="n">01 / '+pad(shots.length)+'</span><span class="bar"><i></i></span><span class="hint">Swipe</span><button type="button" data-step="-1" aria-label="前の画像">←</button><button type="button" data-step="1" aria-label="次の画像">→</button></div>':'')+'</div>':'');
+      const fig=s=>'<figure class="is-'+s.style+'"'+(s.style==="screen"?' style="--ar:'+w.ar+'"':s.style==="wide"?' style="--ar:16/9"':"")+'><img src="'+esc(s.src)+'" alt="'+esc(s.cap)+'" loading="lazy" decoding="async" draggable="false"></figure>';
+      sec.innerHTML='<div class="wk-body"><div class="wk-head"><span class="wk-icon'+(w.full?" is-full":"")+'"><img src="./media/'+w.icon+'" alt="" loading="lazy"></span>'
+        +'<div><p class="wk-cat">'+esc(d.cat)+'</p><h3 id="wt-'+w.id+'"'+(/^[\x00-\x7f]+$/.test(name)?'':' class="is-jp"')+'>'+esc(name)+'</h3></div></div>'
+        +'<p class="wk-desc">'+esc(d.desc)+'</p>'+(links?'<div class="wk-links">'+links+'</div>':'')+'</div>'
+        +'<div class="wk-shots">'+(slides.length>1?'<div class="wk-dots" aria-hidden="true">'+slides.map((_,i)=>'<i'+(i?'':' class="is-on"')+'></i>').join("")+'</div>':'')
+        +'<div class="wk-track">'+slides.map(fig).join("")+'</div></div>';
       list.append(sec);
-      index.insertAdjacentHTML("beforeend",'<li><a href="#w-'+w.id+'" style="--c:'+w.c+';--on:'+w.on+';--disc:'+w.disc+'"><span class="lbl">'+pad(n+1)+'</span><b>'+esc(name)+'</b><span class="lbl cat">'+esc(w.tag)+'</span><span class="ic"><img src="./media/'+w.icon+'" alt="" loading="lazy"></span></a></li>');
+      index.insertAdjacentHTML("beforeend",'<li><a href="#w-'+w.id+'" style="--c:'+(w.full?"transparent":w.disc||"#fff")+'"><img'+(w.full?' class="is-full"':'')+' src="./media/'+w.icon+'" alt="" loading="lazy">'+esc(name)+'</a></li>');
     });
     // 配信
-    const vids=library.rooms[3];
-    const vid=(v,hidden)=>'<a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer"'+(hidden?' aria-hidden="true" tabindex="-1"':' aria-label="'+esc(v.cap)+'をYouTubeで見る"')+'><img src="'+esc(v.src)+'" alt="" loading="lazy"></a>';
+    const vids=library.rooms[3].filter(v=>v.style==="video");
     const roy=document.createElement("section");
-    roy.className="wk-roy";
+    roy.className="wk-roy wk-in";
     roy.id="w-roy";
     roy.setAttribute("aria-labelledby","wt-roy");
-    roy.innerHTML='<img class="wk-roy-face" src="'+esc(library.rooms[4][0].src)+'" alt="ROYのアバター" loading="lazy">'
-      +'<div class="wk-rv"><span class="lbl">Channel — Gameplay & Live</span><h3 id="wt-roy">ROY</h3>'
+    roy.innerHTML='<div class="wk-card wk-rv"><img class="wk-roy-face" src="'+esc(library.rooms[4][0].src)+'" alt="ROYのアバター" loading="lazy">'
+      +'<p class="wk-cat">ゲーム実況・配信</p><h3 id="wt-roy">ROY</h3>'
       +'<p class="wk-desc">ホラー実況から友達との対戦まで。動画はYouTube、生配信はTwitchで。</p>'
-      +'<div class="wk-links">'+link("https://www.youtube.com/@roy_megami",'<img src="./media/mark-youtube.svg" alt="">YouTube')+link("https://www.twitch.tv/roy_megami",'<img src="./media/mark-twitch.svg" alt="">Twitch'," is-sub")+'</div></div>'
-      +'<div class="wk-vids"><div class="wk-vids-in">'+vids.map(v=>vid(v)).join("")+vids.map(v=>vid(v,1)).join("")+vids.map(v=>vid(v,1)).join("")+vids.map(v=>vid(v,1)).join("")+'</div></div>';
+      +'<div class="wk-links">'+link("https://www.youtube.com/@roy_megami",'<img src="./media/mark-youtube.svg" alt="">YouTube')+link("https://www.twitch.tv/roy_megami",'<img src="./media/mark-twitch.svg" alt="">Twitch'," is-sub")+'</div>'
+      +'<div class="wk-vids">'+vids.map(v=>'<a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(v.cap)+'をYouTubeで見る"><img src="'+esc(v.src)+'" alt="" loading="lazy"></a>').join("")+'</div></div>';
     list.after(roy);
-    index.insertAdjacentHTML("beforeend",'<li><a href="#w-roy" style="--c:#2438ff;--on:#fff;--disc:#fff"><span class="lbl">+</span><b>ROY</b><span class="lbl cat">CHANNEL</span><span class="ic is-face"><img src="'+esc(library.rooms[4][0].src)+'" alt="" loading="lazy"></span></a></li>');
-    // 左下の進み具合
-    const prog=document.createElement("div");
-    prog.className="wk-prog";prog.setAttribute("aria-hidden","true");
-    prog.innerHTML='<span class="ic"><img alt=""></span><span class="no">01<i> / '+pad(total)+'</i></span><b></b><span class="meter"><i></i></span>';
-    root.append(prog);
+    index.insertAdjacentHTML("beforeend",'<li><a href="#w-roy" style="--c:#fff"><img class="is-full" src="'+esc(library.rooms[4][0].src)+'" alt="" loading="lazy">ROY</a></li>');
     root.classList.add("wk-js");
-    // WORKS を横幅いっぱいに合わせる
-    const giant=root.querySelector(".wk-giant");
-    const fit=()=>{giant.style.fontSize="100px";const w=giant.scrollWidth, avail=giant.parentElement.clientWidth;if(w&&avail)giant.style.fontSize=(100*avail/w*.995).toFixed(2)+"px"};
-    fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener("load",fit);
 
-    // 出てくる動き
-    const top=root.querySelector(".wk-top");
+    // ふわっと出る
     if("IntersectionObserver" in window){
-      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
-      root.querySelectorAll(".wk-rv").forEach(el=>io.observe(el));io.observe(top);
-    }else{root.querySelectorAll(".wk-rv").forEach(el=>el.classList.add("is-in"));top.classList.add("is-in")}
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+      root.querySelectorAll(".wk-rv").forEach(el=>io.observe(el));
+    }else root.querySelectorAll(".wk-rv").forEach(el=>el.classList.add("is-in"));
+    // 横の画像: マウスはドラッグ、点で今の位置
     root.querySelectorAll(".wk-shots").forEach(box=>{
-      const track=box.querySelector(".wk-track"), count=box.querySelector(".wk-count");
-      // マウスはドラッグで送る
-      const figs=[...track.children], n=figs.length;
+      const track=box.querySelector(".wk-track"), figs=[...track.children], n=figs.length, dots=[...box.querySelectorAll(".wk-dots i")];
       const current=()=>{const x=track.scrollLeft;let best=0;figs.forEach((f,i)=>{if(Math.abs(f.offsetLeft-figs[0].offsetLeft-x)<Math.abs(figs[best].offsetLeft-figs[0].offsetLeft-x))best=i});
         return x>8&&x+track.clientWidth>=track.scrollWidth-4?n-1:best};
       const go=i=>{i=Math.max(0,Math.min(n-1,i));track.scrollTo({left:figs[i].offsetLeft-figs[0].offsetLeft,behavior:"smooth"})};
@@ -936,55 +856,10 @@ html{scrollbar-gutter:stable}
       track.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)track.classList.add("is-drag");track.scrollLeft=drag.left-dx});
       const end=e=>{if(!drag)return;const dx=e.clientX-drag.x, from=current();track.classList.remove("is-drag");drag=null;go(Math.abs(dx)>40&&current()===from?from+(dx<0?1:-1):current())};
       track.addEventListener("pointerup",end);track.addEventListener("pointercancel",end);
-      if(!count)return;
-      const label=count.querySelector(".n"), bar=count.querySelector(".bar i");
-      const [prev,next]=count.querySelectorAll("button");
-      const sync=()=>{const i=current();label.textContent=pad(i+1)+" / "+pad(n);bar.style.setProperty("--w",(100/n)+"%");bar.style.setProperty("--x",i);prev.disabled=i===0;next.disabled=i===n-1};
-      count.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)go(current()+ +b.dataset.step)});
+      if(!dots.length)return;
+      const sync=()=>{const i=current();dots.forEach((d,k)=>d.classList.toggle("is-on",k===i))};
       let raf=0;track.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
-      track.querySelectorAll("img").forEach(img=>img.addEventListener("load",sync,{once:true}));
-      sync();
     });
-    const works=[...list.querySelectorAll(".wk-work")];
-    const parts=works.map(sec=>({sec,band:sec.querySelector(".wk-band span"),cover:sec.querySelector(".wk-cover"),sticker:sec.querySelector(".wk-sticker"),figs:[...sec.querySelectorAll(".wk-track figure")]}));
-    const face=roy.querySelector(".wk-roy-face");
-    const reduce=matchMedia("(prefers-reduced-motion:reduce)");
-    let frame=0, shown=-2, lastY=scrollY, spin=0;
-    const reveal=(el,h,span)=>{const r=el.getBoundingClientRect();if(r.top>h||r.bottom<0)return;const t=Math.max(0,Math.min(1,(h-r.top)/(h*span)));el.style.setProperty("--p",(1-Math.pow(1-t,3)).toFixed(3))};
-    function update(){
-      frame=0;
-      const h=innerHeight, vel=scrollY-lastY;lastY=scrollY;
-      spin+=vel*.25;
-      let now=-1;
-      parts.forEach((p,i)=>{
-        const r=p.sec.getBoundingClientRect();
-        if(r.top<h*.62&&r.bottom>h*.38)now=i;
-        if(r.top>h||r.bottom<0)return;
-        const t=(h-r.top)/(h+r.height);
-        if(!reduce.matches)p.band.style.setProperty("--bx",(-8-t*28).toFixed(2)+"%");
-        if(p.cover)reveal(p.cover,h,.75);
-        p.figs.forEach(f=>reveal(f,h,.6));
-        if(p.sticker&&!reduce.matches)p.sticker.style.setProperty("--spin",spin.toFixed(1));
-        if(i===now)prog.querySelector(".meter").style.setProperty("--m",Math.max(0,Math.min(1,(h*.5-r.top)/r.height)).toFixed(3));
-      });
-      reveal(roy,h,.9);
-      if(now!==shown){
-        shown=now;
-        if(now<0){root.style.removeProperty("--bg");prog.classList.remove("is-on")}
-        else{
-          const w=W[now];
-          root.style.setProperty("--bg",w.c);
-          prog.style.cssText="--c:"+w.c+";--on:"+w.on+";--disc:"+w.disc;
-          prog.querySelector(".ic img").src="./media/"+w.icon;
-          prog.querySelector(".no").firstChild.textContent=pad(now+1);
-          prog.querySelector("b").textContent=w.name||names[w.room];
-          prog.classList.add("is-on");
-        }
-      }
-    }
-    addEventListener("scroll",()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
-    addEventListener("resize",()=>{if(!frame)frame=requestAnimationFrame(update)});
-    update();
   }
   buildWorks();
 
@@ -2418,6 +2293,51 @@ html{scrollbar-gutter:stable}
     cycle();
   },{threshold:[0,.06]}).observe(tour);
   window.addEventListener("openai:set_globals",event => restore(event.detail?.globals?.widgetState));
+})();
+</script>
+<script>
+/* TWITCHの部屋: ROYの顔を粒子で描く。近づくと集まり、指やマウスを近づけると粒が逃げる */
+(()=>{
+  const D="g=7g><f?=g?2?1e@<f@=z@2|@<}@=~@=@>@>@>@>@=@;@1eA>wA=xA>yA>zA>{A>|AN}ANANA>A>A=dB5eB>sB<uB>vB?wB>xBNBFBKBNB>B=dC=eC=nC3oC=pC>qC?rC?tCN}CG~CGCFCGCHCHCMCNC>C<C1dD>eD<lD=mD?nD?oD?pD?qD7sDFuDFvDIwDIxDGzDF}DF~DGDFDFDFDLDND>D=dE?eE1iE>jE?kE?lE?mE?xEF{EF|EF~EFEIEJEKEHEEE>E>E=dF?fF>gF?hF?iF?jF?oFNpFEqFErFNuFF{FF|FFFLF:F>F>F>F>F>F=bG0dG>eG8fG?gG?hG?oGMqGNrGGGMGMGMGLGIGFGEGMGMGMGMGLGEaH9bH>dH>fH?gH?hH7kHGnHNqHMrHGvHGwHGxHF{HFHMHJHMHMHFHFHEHIHMHMHMHLHB_I8`I?aI?bI?cI7dI>eI8fI>gIGjIHmIJnINpIN|IJ}IM~IKIEIMIFIFIEIJIMIMILIF\\J0]J5^J?_J?`J?aJ?dJ>iJGlJGmJNpJNrJG{JM|JM}JD~JDJMJFJFJFJFJEJIJMJMJMJMJL\\K?]K?^K?_K<`K?aK?dK>gKGiKGlKGmKNpKJrKGtKGvKGyKHzKN~KMKFKFKGKFKEKHKBK0KHKLKMKM KLZL>[L?\\L?^L?_L?bLEdL>hLGjLGlLLmLKoLNuLGvLGwLGyLN}LN~LHLFLFLFLFLELELELMLML0L1 LL¡LM¢LK£L0YM?ZM?]M?^M>_M7`MFaMLdMNiMGkMGlMNoMNsMGtMGwMJxMNzME{MN|MJMFMFMFMGMEMFMMML¢ML£ML¤M4YN?[N?\\N?]N8_NG`NGaNNdN>iNGlNNnNJoNLqNGrNGvNJwNNxNEzNN}NFNFNFNFNFNFNINJNENMNL¤NK¥NKXO>YO?ZO?\\OGaONcO9dO>fOHgOGiOGjOGkOGlONnONrOGsOGvONyON~OFOFOFOGOLOEOEOEOMOL¦O;§O6XP?YP?\\PG^PG_PGaPNcP6dP>gPGiPGlPMmPDnPNqPGrPGuPNxPNPFPFPGPFPFPIPDPMPKPEPEPMP1XQ?YQ;[QG_QG`QGaQLdQ>hQGkQLmQEnQNtQNwQNxQG{QFQFQFQFQFQFQFQFQIQLQEQIQLWR?XR?[RH_RG`RGaRJdR>eRGgRGkRNnRNoRGtRNvRNwRJzRF|RG~RGRFRFRFRFRERFRERGRJRMRHRDRMRERD RL«R0WS?XS?_SGbSNcS5dS>eSGhSGiSGkSNnSNqSGsSNuSEvSN{SG|SF}SF~SGSFSFSHSLSK¡SLVT=WT?XT8ZTH\\TG]TG^TGaTGbTNcT5dT>hTGnTNrTMsTMtTDuTN|TF}TFTFTFTFTETETFTKTMTCTM TD¢TLVU?WU?XUG[UG]UGbUNdU>fUGhUGiUGoUGrUNuUNwUG{UGUFUFUFUFUGUFUEUEUEUMUKUC£ULUV4VV?^VGbVNeV>gVHiVGnVKqVLrVLtVNuVG{VG}VFVFVFVEVFVFVE¡VJ¢VD£VH¤VLUW?WWF`WGbWNeW>hWGiWGkWHlWHqWNtWNuWGyWG|WF}WFWFWFWFWGWFWFWHWEWDWHWK£WF¥WLTX?WXHZXHaXKcXNeX>lXGqXNsXNXFXFXGXFXJXHXE XJ¥XL¦XLQY0RY>SY?TYFYYG`YLaYMcYNdY2eY=fYNgYGiYGkYGlYGnYGpYMqYFsYNvYG~YGYFYFYFYFYEYJ¦YLQZ?RZ?SZGTZMUZNVZMWZNXZNYZNZZN`ZNcZMfZ>iZGmZGnZGpZNrZFsZNuZG|ZF}ZF~ZGZFZFZFZFZEZFZHZGZDZD ZD¡ZD§ZLP[?Q[?Y[D\\[N][N^[K`[Nc[Dd[Mf[>h[Gi[Gp[Nr[Ms[Ju[Gv[Gw[Gy[F{[G|[I~[G[F[F[F[E[E[F[E[D[I[D [D¦[E§[L¨[LO\\>P\\?Q\\5T\\GU\\MV\\MW\\MX\\M[\\E\\\\E_\\K`\\La\\Nd\\Mg\\Nh\\Gi\\Gj\\Gn\\Gp\\Nr\\Ns\\Ht\\Gx\\Hz\\M~\\H\\K\\H\\F\\F\\F\\F\\E\\>\\=\\C\\L\\F \\D£\\D¤\\D¦\\E§\\C¨\\L©\\KO]>P]?R]GS]>T]?U];W]IX]JY]MZ]N[]N\\]N_]Fb]Nd]Mg]Nj]Gr]Nw]Nx]N{]M|]M}]M~]M]M]M]F]E]I]J]C]C]J ]I¤]E©]LO^?R^?S^?T^?U^GY^F\\^H^^L_^Ic^Md^Ng^Gh^Nk^Gl^Lo^Nr^Mv^N~^2^F^M^L^M^M^E^D^F¢^E¥^D¦^G§^L©^Lª^LN_>O_?Q_?R_?S_<T_?Y_Gd_Me_Mh_Ml_No_Nr_Ls_Ft_Nu_Nx_My_M~_B_M_G_M_M_E_E_E_E_M_J_D_E_J¡_C¢_K£_E§_L©_0ª_L«_KN`?O`>P`<S`?T`?[`G^`G_`Ia`Nb`Nc`Nd`Ne`Nf`Mi`Nj`Gl`Nn`Do`Nr`Ls`Nt`Mv`Bw`Nx`My`Iz`N{`N|`N}`N~`N`M`M`L`M`M`J`E`F`>`F`H `L£`I¥`D¨`Lª`1«`LMa4Na?Oa9Ta?UaFWaHZaJ\\aM]aN^aNbaEcaEfaNgaMha0iaDjaNlaNmaGoaNpaEraNsaMvaNwaMxaF|aFaFaLaMaMaMaMaMaMaHa>a?a>aDaD¤aH¥aF¨aL©aI«aL¬aKMb>Nb?Rb:Tb?VbKZbG`bEcbFdbFfbKgbNhbMibBjbHkbKlbNmbMnb0obMrbNubNvbMybF{bGbGbMbMbMbMbMbEb=bFbD¢bI¥bH§bC©bLªb0«b0¬bLMc?Rc:Sc?Tc?[cD^cM_cN`cNacNbcMccNdcNecMicMkcImcMocMrcMtcMucNvcFwcGzcFcFcFcMcMcMcMcMcJcEc>c=cDcEcD¡cD¥cC§cG©cLªcK¬cG­cKMd?Rd?Sd?WdMYdD[dM\\dN]dN^dI`dFadKbdNcdFgdEjdLkdHldFmdNodMtdNzdG|dGdFdFdGdMdMdMdMd?d?d?d?dJdEdEdDdD¨dKªdL­dLLe=Me?Qe?Te>UeNYeMZeM[eI`eNaeLceEdeJeeNfeNgeNheNieIjeGkeGmeKoeLqeJseMteHueIveMxeI|eFeFeFeFeFeEeDeMeDe>e?e?e? eD¢eD¥eL¨eI©eLªeL«eG®eKLf>Mf?Nf?Of>Pf?Qf6Sf>XfM_fNcfNdfLefGhfFifFofGqfFrfGsfFtfKufMvfMwfHxfMyfKzfF{fF~fFfFfMfDfMf?f?f7f>f>fE¢fD¦fLªfL«fL®fKLg?Mg?Og>Rg>Ug?Vg?WgFYgG[gG]gI^gM`gDagMfgFggFjgFlgNmgNngNogMpgMqgMsgGtgNugCygM|gGgGgHgGgEgEg:g?g?g?gD gD§gL¨gD«gL¬g0¯g;Lh?Mh9Oh5Ph>Qh>Th?Uh?Vh?]hM`hNahIihFjhKkhNqhLshNthKvh;wh<xh0zhN|hF}hFhFhEh>h>hEh>h?h?h>hDhIhFhD¡hD¦hC¨hL«hK¬h:¯hKKi=Li?Oi>Pi>Ri>Si?Ti;Ui9Wi?\\iM_iMiiMjiMkiDniMoiMpiMqiNriMsiMti1ui3vi;xi1{iM|iKiFi<i>i?i?i?i?i>iCi?iDiJiI¢iD¨iG©iL¬iK¯i;Kj>Lj=Nj>Oj>Qj>Rj?Sj9Uj:Wj?Xj?[jM^jM_jGajFbjFcjGhjMkjEljMmjNnjMojMpjMtj>uj=xj=yj4|jM}jMjGj?j?j?j?j?j?j?j9j?j?j:jGjDjCjHjD¥jC¨jD©jKªjL¬j7¯j3°j:Jk1Kk=Mk>Nk?OkDPk>Qk?Sk9Xk?Yk?]kM_kF`kFbkIekFgkMjkMkkMmkFnkFokMrk>sk?tk?uk?vk?wk?xk?yk>zk>{k;}kH~kMk>k?k9k9k9k9k?k>kHkGkHkCkIkL kL¡kJ¥kJ¦kKªkLKl5Ml?NlDPl?Rl9Xl?Yl?blFflMilMjlLnlMql?rl?vl9yl=|l>}lClLlFl?l?l9l9l:l?l?l?l>lMlDlDlLlH¢lH¤lL¦lB§lL«lL­l0Km:Lm?Om?Wm=Xm?[m?\\m?]m7emMfmEhmMkmFnmMpm?qm>rm9tm9zm?{m>}m>m?m>m?m?m<m9m?m?m?m>m>mFmGmImDmKmGmLmK§mKªmK«mL¬mKKn?Ln>Mn5Nn?On?Rn9Sn9Tn9Wn?Xn>Zn7[n?]n?^n>dnLenMgnMhnLnnEpn?xn9|n>}n>~n>n?n>n?n?n?n?n>n7nDnLnCnCnCnEnInL nL¢nB¤nB¥nL¦nL¨nL«nL¬nLJo=Ko?Mo8No?Po9Vo>Wo?Zo?\\o>]o?^oG`oFaoKdoMfoFgoMioFmoMoo>po?yo9zo9{o9~o>oEo>o?oDoFo>o>oDoDoDoDoGoKoC¤oL¥oE¦oC©oGªo1«oL¬oL­oG±o0Jp?Kp>Mp?Qp9Rp9Up9Vp?Wp>Zp?\\p?^pD`p?ap?bp?fpLipFlpHmpLop?up9vp9yp9zp9{p9}p;~p?p=p?p>pEpDpFpEpDpKpFpKpL pL¡pL¤pC¨pC©pL¬pL­pLJq?Lq>Mq?Nq9Qq?Rq?Sq?Tq?Uq?Vq?Yq?[q?_q>`q?aq?bq7cq>fq>gqFlqMoq?xq9yq9{q9|q9q?q>qDqEqDqGqL¥qE¬qL­qLJr?Kr6LrFMr>Nr?Or?Pr?Sr>Tr>Ur>Vr>Xr9Yr?Zr?[r>\\rE_r?`r?brFcr>er>fr?grFhr>ir>jrElrMnr6or?pr9ur9vr9wr9yr:}r9r?rMrErDrDrDrDrDrErKrLrH rE¥rD¦rDªrL¬rK®rKIs=Js>MsFNs>RsEUsEXsEZs<[sG\\sD^s?_s?`s?bs>es?fs?gsEhs>is>lsMns<os?rs9ss9ts9vs9ws9}s9s<s?sKsJsDsDsDsDsDsE sE¤sC¦sF©sH¬sK®sKIt=JtFLtEMtEVtLXtM]tM^t>_t?`t?bt>ctDet?ft?ht>it>jtEltMnt>ot?pt9ut9xt9{t9t9t?t>tMtEtHtDtKtKtDtDtDtD©tLªtD¬tK®t1¯t;IuLKuEMuFPuEQuETuEUuMXuMZuM[uB\\uM]uE^uEauIbu>du>eu?fu?hu;iu>juEluMnu?qu9su9wu:xu9{u9|u9~u9u:u?uLuEuIuLuEuDuFuDuCuC uC¥uG©uL¬u2­u:¯uKIvLJvLTvEUvMWvLXvHYvM[vB\\vM^vH_vEcvEdv>ev?fv?gvEiv?jvEkvFlvMmv3nv?pv9qv9uv9vv9xv9yv9v9v?v?vGvFvFvIvLvDvHvGvE¦vH§vD©vL­vK¯v;IwMRwETwIWwMYwM[wL\\wM^wL_wFfw>gwEiw?jwFlwMnw?ow:pw9rw9w9w?wMwEwGwMwBwKwLwLwCwJ§wF¨wH­w;¯w8IxMQxETxMXxMYxC[xM^xMcxEdxEix>jx>kxElxMnx?tx9wx9zx9{x:~x:x<x?xIxDxFxLxLxLxLxIxLxKxFxD¤xC§xC©xLªxI­x4IyMMyETyMWyLXyM[yM^yMeyIjy>lyMny?py9qy:sy9uy9vy9wy:yy9zy9{y9|y:y?y?yIyGyDyLyCyCyByLyKyJ yE¤yH¥yF¦yF§yG©yKªyL«yL¬y;IzMLzGRzESzETzMVzMWzMZzM[zL]zM`zHezHlzMnz?pz9rz9uz:wz9zz9z9z9z?z8zLzEzEzLzLzC¡zB£zC§zG¨zI©zK¬z0H{BI{MK{IR{DS{HU{CV{MW{MZ{L]{M_{Eh{El{Ln{>o{?r{9v{:w{9z{:{9{<{?{L{G{D{L{L{K{L{L{D{C£{B«{0¬{0I|MK|KL|DQ|ES|LU|CV|MW|LY|L]|M^|Ea|Db|Lc|Fd|De|Il|Jn|>o|?q|:r|9s|9t|9w|:}|9~|9|9|9|9|?|?|L|D|D|D|L|L|K|L|L |L¡|L¢|L£|B¤|I¥|L¦|L§|L¨|K©|0H}BI}LK}JL}DP}DR}DS}MV}MY}K\\}J]}M_}J`}Da}Db}Ke}Ih}Ei}Ml}Mo}?p}9r}:w};z};{};|};};}:}?}?}L}D}D}D}L£}F§}LI~LS~LV~MX~K\\~L]~Hh~Ei~Mj~Cl~Mo~?p~9r~9w~9~9~9~9~?~?~L~L~C~L~<~=~<~;¡~=§~K¨~0ILKLODSIUKVLX;\\L]E_LfGiMjLk0lLmLn2o?p=t?u?v?w?x?y?z?{?|?}?~????>999??LLIC>?>=1> ?¡?£L¤K¥K¦L§LHDILKLLDODULVL\\M_L`CbKfJhDiMjLk0mLo>p?r?s?t?u>v>w8x5z4{4=>????9??LL<?? ?¡?¦K§EILKLRFUMZ0\\M_LaCbLjLnLo4p?s4|00<:??4LLFECHC??¡?¢=£B¤L¥C¦Lª0ILKLMDUL\\M_L`CbMdKiHjLq?r?s?t?u?v?w?x?y?z?{?|?}?~>>>=:7?:9??>=ILJLL?; ?¡?¤J¦LILKLLJNDPDRESDULV0Y1\\L_JaCfCgJjLq=r?s?t9w9x9>>>??>:??=>=<3EKLLK??< ?¦LILLLTJULY1\\L^D_HeIgJhFjLk1n9r5s?t?w9x=y?z?{?|?}?:>>9::??=>?=?? ?¡2¢>¤F¥LILLLODQDRDTLUK[I\\LbLeKgChJiDjLn?q>u?v?w?x>z7~6???::9?;>0???¢>¥L§0IKLKMLTL\\L^D`IbJgChLiDjLkLn?o?q2r?w9x9{?|?}?~???;:::??=?60C???? 3¡>¢=¤K¥KIKJ1MLSDTL\\LfKiIkLn?o?p?q1s?t?x;y?z?{?|?}?~???????::?9>6??????¡>¤LI;NLSDTL]L^D_D`JfEiJjDkLl1n?o?p?q?t?u?v?w?x?y?z?{?|?}>~>4?:::?><?????????5 ?¡=£C¤L¦9I:J:OLTL[1_DaCcJdDgJjIkLn>o?p?q?r?s>u>v>w<z26>??:??>88?4? >£I¤KJ;OBPLRCSLTKX>Y?Z?[?\\>`GeDgEkLlLn>o?v0x0}>~??????:::::?77>8=667>> 2¢=J;QLSLTFX?Z>[?\\?]>_D`HaCcHhHkJlLn=o;}?~?;::?>78?????>>7¡?¢=¤5QJSLV0X>\\?]?^<_B`KeDiIlLo?p?q?r?x0}?;>::::::?>???8>> >¡>¤>K0RLSLX>]>^?bCcCdIjKmKn2o?p<r?w0|?}?~:;??=:::::??>??888 >¢3£>¤>RLSLX?[=\\1^>_?eDgCkJlBmLo>p?q>r?s?{>|???:::::?>??8788 >¢>£>¤>SLU5X?Y9[?_?`?eFjCkFp?q:r7s?t?x1z>{?|>}:~????::::::::??>8 9¤>RDSLU0V;X>Y>Z:[?`?a>dCeHiCoBp?q?t?u?v?w?x?y?z?{?|?}?~??;::::?>888¢8¤>M0R1SLT2V;Y?Z?[>_1`>a?eIgCmJnKq?r?s7t3w?x?y?z?{?|???:::?><8 8¡8¢8¤>S4V4Y?Z?[>]0_<`>a?b?fLnLoLq9r?s?t?z4}7~???::::::::?>88¢8£=¤>T9Y>Z?[=_<b?c?dBf1gLhKoLpLr>s?u?v?w?x?y?z?{?|?}?~?::::::::::<?>888¡8£>¤>Z?[>_1`0b?c?d>hLiLpKqLs>t?u:v9w:y?}:::::::::::??>¡8£>¤=Z=[?a=b?c?d?g1jLkLlLmEnLt=u?v?w?x<~::::::?888 8£>[?\\>c6d?e?g<h>k1mLnLoLtBv7w=x=}:::::??7888 8¡8¢8£>\\?]6`0e>f?g1h>i?j>k>n1oKt>u>v6z:{:}:~::::::::=?>8¢:£>\\=]?^>`9a?b?c?f?g:i?j?k?l?m3o0p<r=u7v?w?x?z:{:|:}::::>?>>888¢>£>]2^>_?`?a?c?d?e?f?g?j?k?l?m?n>p2q>s?t?u7z:|:::::::??8>>88¢>£=`?a?b;c:g:h?k?l?n?o?s?t?u?v?|::::::?>> 8¢>_0`3a>b?c?e9g?h?i?j?o?p?q?v:{:}:~:::::?76788¡>¢>c?d?e?f?g>i>j?k?l8p:q=r?v:w:x:y:z:~::::::=??????=; 7¡>j?k?o:q:s:w:{:|:}::::::::??;5>8888¡>fKj4k?m:o:q:s:x:::::?62> >¡=e1fLk>l?p:u:z:~:::::::::?=?>8 >f Li 1l ?m ?q :w :y : : : : : : : : : ? ? ? = > 8 >  =f¡Lm¡?n¡?v¡:x¡:z¡:{¡:|¡:¡:¡:¡:¡:¡:¡:¡?¡>¡>¡=¡=¡>¡>f¢Ln¢?p¢:s¢:u¢:v¢:x¢:|¢:¢:¢:¢:¢:¢:¢:¢:¢?¢=¢>¢8¢8¢8¢8¢>¢=e£Kf£Kn£=o£?p£;r£:v£:{£:£:£:£:£:£:£:£:£?£>£4£0£=£>£8£8£8£>c¤0e¤Ki¤0o¤>p¤?r¤:u¤:v¤:x¤:{¤:}¤:¤:¤:¤:¤:¤?¤>¤8¤>¤=d¥5e¥6p¥?q¥?t¥:u¥:~¥:¥:¥:¥:¥:¥:¥:¥?¥?¥<¥<¥0¥>¥8¥8¥>k¦0m¦0q¦>r¦?s¦?t¦:u¦:x¦:}¦:~¦:¦:¦:¦:¦:¦:¦:¦?¦>¦L¦C¦<¦>¦>¦=g§0s§?t§?x§:}§:§:§:§:§:§?§M§L§L§C§>§>t¨>u¨?v¨?y¨:{¨:|¨:~¨:¨:¨:¨:¨:¨:¨:¨:¨?¨7¨L¨M¨>¨>¨=n©>o©>s©0v©>w©?x©?z©:©:©:©:©:©:©?©?©M©H©I©L©B©>©>©9©>mª?nª?oª?pª?qª>rª2xª?yª?zª?~ª:ª:ª:ª:ª:ª:ª?ªDª>ª>ª8ª>ª=l«?m«?q«?r«?t«0y«;z«?{«?|«?~«:«:«:«:«:«:«:«:«?«7«<«?«8«>«2k¬>l¬?o¬;p¬:q¬:r¬?s¬?t¬=z¬1|¬?}¬?~¬?¬:¬:¬?¬?¬?¬?¬?¬8¬>¬=k­?l­?q­:s­?t­>u­>}­3~­>­?­?­?­:­:­:­:­:­:­:­:­8­>k®?n®:v®>x®0®>®?®?®?®:®:®:®:®:®?®;®7®>®=k¯?p¯:t¯?w¯>x¯=y¯0¯3¯>¯?¯?¯?¯?¯:¯:¯:¯:¯:¯:¯:¯?¯?¯>¯0k°?o°:q°:t°?u°:x°>y°>°>°?°?°?°;°<°>°=°0°0k±?t±<u±?w±8y±>z±>±1±>±?±?±?±?±:±?±>±0¯±0k²?l²=q²:r²:u²?w²8x²8z²>{²>|²:²0²4²=²?²?²?²?²?²?²?²?²?²?²2²0²3²3§²0¨²;ª²9«²9¬²9­²9°²8±²8²²8³²6´²6¿²3i³=k³?m³:o³:r³:s³:t³:u³;v³?{³;|³>}³=~³2³0³0³=³=³=³3³0¨³7²³3´³4¶³4·³5¸³4¹³5½³6¿³6À³7Á³7Â³8Ã³9Ä³9Å³:Æ³:É³6Ê³4Ì³0i´>k´?l´:u´:v´?w´=x´8}´>~´>´;´0´0´0´0´0¢´6£´2¨´7©´4±´1´´1Å´1È´2Ê´5Ë´8hµ=iµ=kµ?lµ:nµ:qµ:wµ?{µ8~µ;µ>µ=µ0µ0µ0µ0 µ0£µ6¤µ9¥µ5©µ8­µ1®µ1°µ1²µ1³µ1¸µ1Åµ1Êµ1Ïµ6Ðµ8Òµ:h¶>k¶?m¶;w¶?x¶?{¶8}¶8~¶8¶>¶>¶0¶0¶;¶0¦¶3§¶0«¶6¬¶4­¶1°¶1±¶1À¶1É¶1Ë¶1Ò¶0Ó¶:h·?k·?n·:t·:x·?y·8·8·>·>·=·0·0·0·;·0¨·;¬·1²·1µ·1Ç·2Ñ·9Ô·:h¸?j¸=k¸?x¸>~¸8¸8¸>¸>¸=¸1¸0¸0¸0¸0¸<¸0¸0¢¸0§¸8ª¸5±¸4´¸2¹¸1¿¸1Ñ¸5Ò¸7Ô¸6Õ¸7g¹>h¹?j¹>k¹?l¹:t¹:u¹:y¹?}¹8¹8¹>¹>¹<¹0 ¹0¨¹1µ¹6¾¹2Á¹2Æ¹1Ç¹1É¹1Õ¹;gº?hº?jº>kº?lº:oº:qº:sº:vº:yº;zº?}º8~º8º8º=º>º>º=º<º3¤º8«º1°º4¸º6¹º4ºº2Óº7Öº;f»3g»?h»?j»?k»?l»:m»:o»:s»:w»:x»:z»?{»;|»8~»8»8»8»=»>»>»>»=»=»2£»9­»1²»3´»5º»4¼»1Ã»1Ô»4Ö»6×»8d¼;e¼0f¼>g¼?h¼?j¼?k¼?n¼:p¼:x¼:{¼?¼8¼8¼8¼>¼>¼>¼>¼>¼>¼>¼>¼>¼>¼=¼7¼9¼:¼=¼=¼=¼5 ¼;¡¼7£¼1¥¼1¸¼4¹¼0¼¼1Î¼1Ô¼6f½?g½?h½?i½?k½?l½?n½:u½:w½:z½:{½?}½7~½8½8½8½8½8½7½<½>½8½>½6½=½?½?½?½?½?½?½?½?¹½1¾½1Ä½1Å½1Ë½1Ï½1Ö½0×½4b¾0c¾;f¾?i¾?j¾7m¾?n¾?q¾:r¾:u¾:v¾:y¾:|¾?~¾8¾>¾>¾?¾?¾?¾>¢¾6±¾1¹¾2Â¾1Ç¾1É¾1b¿9e¿?f¿?i¿?j¿?k¿?n¿?o¿?p¿?q¿:r¿:v¿:y¿:|¿?}¿?~¿8¿8¿8¿8¿8¿?¿?¿<¿;¿<¿? ¿?£¿3¦¿1¯¿1¹¿6¿¿2Â¿2Ë¿1bÀ;eÀ?gÀ;iÀ;kÀ?lÀ?pÀ?qÀ?rÀ?vÀ:wÀ:xÀ:yÀ:zÀ:}À?À8À8À8À>À?À?À:À:À;À; À?¡À?¥À5§À1¨À1¬À2¯À1°À1±À1¹À7»À1ÌÀ1ÕÀ1ÖÀ1ØÀ3aÁ9dÁ?eÁ?hÁ:mÁ?nÁ?qÁ6rÁ?sÁ?tÁ?uÁ:vÁ:}Á?~Á?Á8Á8Á8Á8Á8Á8Á8Á>Á?Á:Á:Á:¡Á?¢Á?£Á=¥Á1¦Á:ªÁ5¬Á3µÁ1¹Á6¼Á8ÐÁ1aÂ;cÂ4dÂ?eÂ;fÂ;gÂ:iÂ:lÂ:mÂ:nÂ?oÂ?pÂ?qÂ6tÂ?uÂ?vÂ?xÂ:zÂ:{Â:|Â:~Â?Â7Â8Â8Â8Â8Â>Â>Â?Â;Â;£Â?¤Â>§Â1®Â4·Â1¸Â1¼Â6ÀÂ1ÉÂ1ËÂ1ÎÂ1aÃ5cÃ>dÃ?fÃ:jÃ:nÃ:pÃ?qÃ?rÃ?vÃ>wÃ?xÃ?zÃ:{Ã:|Ã:~Ã?Ã?Ã7Ã:Ã8Ã8Ã8Ã8Ã8Ã>Ã?Ã:Ã:Ã:Ã:Ã: Ã:¢Ã:¤Ã?¥Ã>¨Ã;¬Ã1²Ã4µÃ5¶Ã4ºÃ9½Ã6ÄÃ1ÇÃ1ÉÃ1ËÃ1_Ä5bÄ2cÄ?dÄ?iÄ:kÄ:nÄ;pÄ:rÄ?sÄ?tÄ?vÄ5wÄ5yÄ?zÄ?{Ä?|Ä?Ä?Ä7Ä>Ä;Ä8Ä8Ä8Ä8Ä8Ä8Ä8Ä>Ä0Ä>Ä?Ä?Ä?Ä?Ä?Ä?Ä? Ä?¡Ä?¢Ä?£Ä?¤Ä?¥Ä?¦Ä?©Ä5ªÄ4­Ä3ºÄ;½Ä;¾Ä4¿Ä4ÀÄ3ÁÄ3^Å0cÅ?dÅ>iÅ;jÅ:lÅ:mÅ:sÅ:tÅ?uÅ?vÅ?wÅ?{Å7|Å?}Å?~Å?Å?Å:Å6Å8Å8Å8Å8Å8Å>Å5Å=Å= Å=¡Å=¢Å=£Å>¤Å>¥Å>¦Å?§Å?¨Å;ªÅ4ÂÅ4ÅÅ1ÌÅ1ÍÅ2]Æ0cÆ?dÆ?fÆ;gÆ:hÆ:kÆ:lÆ:tÆ:uÆ:wÆ?xÆ?yÆ?zÆ=Æ7Æ?Æ>Æ>Æ>Æ>Æ<Æ8Æ8Æ8Æ8Æ8Æ8Æ8Æ8Æ8Æ>Æ=Æ>Æ0¨Æ8ªÆ:®Æ1´Æ3µÆ4·Æ6ÁÆ0ÂÆ0ÊÆ2aÇ6cÇ>dÇ?mÇ:oÇ:rÇ:sÇ:tÇ:xÇ:zÇ?{Ç?|Ç?}Ç?~Ç7Ç8Ç>Ç>Ç>Ç>Ç>Ç=Ç8Ç8Ç8Ç>Ç=Ç=ÇMÇMÇLÇ0¢Ç1£Ç0·Ç1¿Ç5ÁÇ6ÂÇ7ÃÇ2ÅÇ4ÌÇ1ÑÇ1ÕÇ1×Ç1]È8aÈ8dÈ?eÈ:gÈ:iÈ:jÈ:nÈ:pÈ:rÈ:xÈ:{È:}È?~È?È?È?È>È6È5È6È>È>È>È>È>È>È>È>È<È>È>È<ÈCÈCÈFÈLÈK¤È2¥È2¦È3«È7¬È5¾È1ÁÈ1ÆÈ2ÉÈ1ÎÈ1[É0bÉ1cÉ2dÉ?eÉ?gÉ:kÉ:mÉ:rÉ:tÉ:uÉ:yÉ:É?É?É?É?É>É3É5É6É>ÉBÉLÉLÉCÉB¬É8°É1ÅÉ0ÇÉ1\\Ê7^Ê1aÊ1dÊ=eÊ?gÊ;hÊ:lÊ:qÊ:tÊ:{Ê:~Ê:Ê:Ê;Ê?Ê?Ê?Ê?Ê?Ê?Ê?Ê=Ê>Ê=ÊLÊLÊCÊLÊLÊLÊLÊL¤Ê3¦Ê5§Ê:¨Ê>©Ê<­Ê9°Ê1²Ê1·Ê2¹Ê1ÀÊ3ÁÊ5ÂÊ4ÇÊ2ÔÊ1×Ê0ØÊ2ÙÊ2_Ë1bË4eË?fË?hË:oË:pË:qË;rË:sË:xË:|Ë:}Ë:Ë:Ë;Ë;Ë>Ë?Ë?Ë>Ë?Ë?Ë?Ë?Ë?Ë>Ë0ËGËLËDËJËLË0 Ë>¡Ë?¢Ë?£Ë?¤Ë?¥Ë?¦Ë?§Ë?¨Ë?«Ë5®Ë9¿Ë2ÏË1ÐË0]Ì1`Ì1eÌ9fÌ?hÌ:jÌ:lÌ:rÌ:sÌ:tÌ:uÌ:xÌ:{Ì:}Ì:Ì:Ì:Ì:Ì:Ì:Ì:Ì;Ì?Ì>Ì1Ì1ÌLÌLÌLÌLÌFÌDÌM¡Ì?¢Ì9£Ì9¦Ì?§Ì?©Ì2ªÌ?«Ì1¯Ì3²Ì1´Ì1·Ì1ÉÌ1ÑÌ0aÍ1fÍ?gÍ?jÍ:kÍ:lÍ:rÍ:vÍ:xÍ:zÍ:}Í:Í:Í:Í?Í?Í1ÍLÍLÍMÍLÍDÍDÍHÍL¡Í?¢Í?£Í9¥Í?¦Í?¨Í4©Í?ªÍ?­Í<¯Í0ÃÍ3ÆÍ0ÇÍ0ÈÍ2XÎ;[Î2dÎ5gÎ?jÎ:qÎ:sÎ:uÎ:xÎ:{Î:~Î:Î:Î:Î?ÎLÎLÎLÎLÎLÎDÎDÎDÎDÎL¢Î?£Î9¤Î9¥Î?¨Î?©Î?ªÎ>¬Î=­Î?®Î?´Î1ÁÎ1ÂÎ1ÆÎ0ÎÎ1ÑÎ1ØÎ0VÏ0WÏ;XÏ4cÏ1eÏ2gÏ>hÏ?iÏ9kÏ:lÏ:mÏ:nÏ:qÏ:rÏ:sÏ:vÏ:xÏ:zÏ:|Ï:}Ï:Ï:Ï:Ï?Ï?ÏMÏMÏMÏMÏDÏDÏEÏEÏDÏF ÏL¢Ï>£Ï?¥Ï?§Ï?¨Ï>ªÏ?«Ï?¬Ï?®Ï?¯Ï>¹Ï1»Ï1ÃÏ1ÍÏ1ÐÏ0ØÏ0VÐ8ZÐ5hÐ?iÐ?oÐ:pÐ:wÐ:}Ð:~Ð:Ð:Ð:Ð:Ð:Ð?Ð3ÐLÐLÐD ÐL£Ð?¦Ð?«Ð=­Ð9®Ð:¯Ð?°Ð4¸Ð1¾Ð1ÁÐ1ÃÐ1ÆÐ3ÌÐ0ÍÐ0ÒÐ0TÑ5VÑ1_Ñ1iÑ?oÑ:rÑ:tÑ:xÑ:yÑ:Ñ:Ñ:Ñ?Ñ>Ñ0ÑJÑDÑD ÑE¡ÑL¢Ñ1£Ñ>¤Ñ?«Ñ9¬Ñ9­Ñ:®Ñ9¯Ñ?°Ñ?±Ñ2·Ñ1ºÑ1½Ñ1ÂÑ1ÆÑ2ÉÑ3ÌÑ1ÓÑ0ØÑ0RÒ0SÒ6UÒ1YÒ6]Ò1iÒ>jÒ?mÒ:yÒ:}Ò:~Ò:Ò:Ò?Ò0ÒFÒMÒLÒDÒDÒEÒD ÒD¢ÒC¤Ò?¥Ò;¦Ò9©Ò:®Ò:°Ò?±Ò>µÒ1ÊÒ2ÎÒ0ÔÒ0VÓ5cÓ1eÓ1gÓ5jÓ?kÓ?lÓ:qÓ:sÓ:uÓ:xÓ:Ó:Ó?Ó>ÓLÓLÓJÓ1ÓLÓMÓJÓD¡ÓD¥Ó?¨Ó9©Ó9«Ó9®Ó9±Ó?´Ó6¹Ó1¼Ó1¿Ó1ÌÓ0ÐÓ1×Ó0RÔ4TÔ1VÔ7cÔ1dÔ1kÔ?lÔ9pÔ:tÔ:uÔ:vÔ:wÔ:yÔ:}Ô:Ô:Ô:Ô?Ô?Ô1Ô7ÔLÔLÔLÔFÔD¥Ô<¦Ô?ªÔ9°Ô9±Ô?²Ô?µÔ4·Ô1ÃÔ1ÈÔ3ÐÔ0ÑÔ0OÕ0QÕ3YÕ3aÕ1kÕ>lÕ?mÕ9pÕ:vÕ:|Õ:~Õ:Õ:Õ:Õ:Õ?Õ0Õ1ÕLÕLÕLÕLÕEÕDÕDÕD¢ÕD¦Õ=§Õ?¨Õ:©Õ9«Õ:¬Õ:¯Õ9°Õ:²Õ?µÕ9¶Õ1·Õ1ºÕ1ÀÕ1ÁÕ1ËÕ3ÐÕ0ÑÕ0OÖ7PÖ2TÖ1XÖ7\\Ö1aÖ1cÖ1dÖ1fÖ1hÖ1kÖ0lÖ>mÖ?nÖ9vÖ:~Ö:Ö:Ö9Ö?Ö?Ö>Ö?Ö>ÖLÖLÖLÖI§Ö>¨Ö?ªÖ9«Ö9®Ö9°Ö:²Ö?³Ö>ÇÖ0ËÖ4N×7S×2V×1\\×1j×7m×>n×?o×9v×:w×:x×:~×:×:×?×?×1×>×?×?×?×?×=×0×L×L×K×D×D¥×L¦×K§×B¨×>©×?«×:®×9³×?´×2Ì×2Ð×0Õ×0Ù×1MØ5OØ1UØ6XØ5`Ø1cØ1fØ1nØ>oØ?qØ:zØ:}Ø:Ø:Ø=Ø?Ø5Ø?Ø?Ø?Ø?Ø?Ø?Ø?Ø9Ø9Ø?Ø?Ø0ØLØL¡ØD¢ØL£ØL¤ØL¦ØL©Ø?¬Ø9±Ø:³Ø?´Ø;¾Ø1ÁØ1ÅØ0ÈØ1ÌØ3ÖØ0ØØ0MÙ3OÙ3ZÙ4fÙ5gÙ5lÙ4oÙ?pÙ?qÙ?rÙ?sÙ?tÙ?uÙ?vÙ?wÙ?xÙ?yÙ?zÙ?{Ù?|Ù?}Ù?~Ù?Ù?Ù?Ù?Ù>Ù>Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù?Ù>Ù;ÙLÙLÙLÙLÙL ÙL¡ÙL¢ÙJ¦ÙI©Ù?ªÙ?«Ù?¬Ù?­Ù?®Ù?¯Ù?°Ù?±Ù?²Ù?³Ù?´Ù>·Ù3ºÙ3ÁÙ2ÆÙ2ÉÙ2ÏÙ1ÒÙ1ÔÙ1ÖÙ1ØÙ1";
+  const cv=document.querySelector("#mg-tour .mg-roy");
+  if(!cv)return;
+  const mount=cv.closest(".mg-mount"), x=cv.getContext("2d"), reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const n=D.length/3, P=new Float32Array(n*6), off=new Float32Array(n*2);
+  for(let i=0;i<n;i++){
+    const c=D.charCodeAt(i*3+2)-48, a=Math.random()*Math.PI*2, r=.35+Math.random()*.4;
+    P[i*6]=(D.charCodeAt(i*3)-48)/170;P[i*6+1]=(D.charCodeAt(i*3+1)-48)/170;P[i*6+2]=(c&15)/15;P[i*6+3]=c>>4;
+    P[i*6+4]=Math.cos(a)*r;P[i*6+5]=Math.sin(a)*r;
+  }
+  let mx=-1e4,my=-1e4,shown=0,running=false;
+  addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect();if(!b.width)return;mx=(e.clientX-b.left)/b.width;my=(e.clientY-b.top)/b.height},{passive:true});
+  function frame(now){
+    if(mount.hidden||document.hidden||mount.dataset.style!=="particles"){running=false;return}
+    const S=cv.offsetWidth, dpr=Math.min(2,devicePixelRatio||1);
+    if(cv.width!==Math.round(S*dpr)){cv.width=Math.round(S*dpr);cv.height=cv.width}
+    const focus=parseFloat(mount.style.getPropertyValue("--plate-focus")||"0");
+    shown+=((reduce?1:focus)-shown)*.05;
+    const t=now/1000, f=shown*shown*(3-2*shown);
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,S,S);x.globalCompositeOperation="lighter";
+    const ps=Math.max(1,S/330), R=.12, R2=R*R;
+    for(let i=0;i<n;i++){
+      const k=i*6, L=P[k+2];
+      let u=P[k]*.86+.07+P[k+4]*(1-f), v=P[k+1]*.86+.07+P[k+5]*(1-f);
+      if(!reduce){u+=Math.sin(t*.9+i)*.002;v+=Math.cos(t*.7+i*1.3)*.002}
+      const dx=u-mx, dy=v-my, q=dx*dx+dy*dy;
+      let ox=off[i*2]*.9, oy=off[i*2+1]*.9;
+      if(q<R2&&!reduce){const s=(1-q/R2)*.012/Math.sqrt(q+1e-4);ox+=dx*s;oy+=dy*s}
+      off[i*2]=ox;off[i*2+1]=oy;
+      const a=(.2+L*.8)*(.15+.85*f);
+      x.fillStyle=P[k+3]?"rgba(255,"+(96+L*70|0)+","+(80+L*40|0)+","+a.toFixed(3)+")":"rgba("+(200+L*55|0)+","+(190+L*50|0)+",255,"+a.toFixed(3)+")";
+      const s=ps*(.7+L*.9);
+      x.fillRect((u+ox)*S-s/2,(v+oy)*S-s/2,s,s);
+    }
+    x.globalCompositeOperation="source-over";
+    requestAnimationFrame(frame);
+  }
+  const kick=()=>{if(!running&&!mount.hidden&&!document.hidden){running=true;requestAnimationFrame(frame)}};
+  new MutationObserver(kick).observe(mount,{attributes:true,attributeFilter:["hidden","data-style"]});
+  document.addEventListener("visibilitychange",kick);kick();
 })();
 </script>
 <!-- museum-end -->
