@@ -94,7 +94,6 @@
     <i class="mg-corner c1" aria-hidden="true"></i><i class="mg-corner c2" aria-hidden="true"></i><i class="mg-corner c3" aria-hidden="true"></i><i class="mg-corner c4" aria-hidden="true"></i>
     <header class="mg-hud">
       <div class="mg-brand">DAYPIRATES</div>
-      <div class="mg-readout" aria-hidden="true"><span>ROOM <b class="rr">00</b> / 07</span><span>DIST <b class="rd">000.0</b> m</span><span>HDG <b class="rh">000</b>°</span></div>
       <nav aria-label="メニュー"><button type="button" data-open="index" aria-haspopup="dialog">館内マップ</button><button type="button" data-open="contact" aria-haspopup="dialog">Contact</button></nav>
     </header>
     <section class="mg-intro" aria-label="入口ホール">
@@ -717,51 +716,40 @@ html{scrollbar-gutter:stable}
 }
 </style>
 <style>
-/* ===== 展示ラベル: 美術館の作品キャプション ===== */
+/* ===== 展示キャプション: 箱を使わず、上下の帯と同じ線・文字・色でそろえる ===== */
 @property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
 #mg-tour#mg-tour .mg-plate{
-  --ink:#16130e;--ease-o:cubic-bezier(.2,.8,.2,1);
-  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no pager" "head head" "cat cat" "desc desc" "act act" "foot foot";align-items:center;
-  margin:0;padding:20px 22px 14px;border:0;border-radius:2px;color:var(--ink);text-shadow:none;
-  background:linear-gradient(170deg,#f4efe4 0%,#e9e0cf 100%);
-  box-shadow:inset 0 1px 0 #fffc,inset 0 0 0 1px #00000012,0 2px 0 #0000004d,0 30px 44px -24px #000;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"no cat pager" "desc desc desc" "act act act";align-items:center;column-gap:14px;
+  margin:18px auto 0;width:min(100%,560px);padding:12px 0 0;border:0;border-top:1px solid #c9b18a4d;border-radius:0;background:none;box-shadow:none;
+  color:var(--white);text-shadow:0 1px 12px #000;
 }
-#mg-tour#mg-tour .mg-plate::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#7b5c2c,#e6c98c 35%,#a9843f 70%,#7b5c2c)}
-#mg-tour#mg-tour .mg-plate::after{grid-area:foot;content:"DAYPIRATES — WORKS OF ROY";margin-top:12px;padding-top:9px;border-top:1px dashed #00000030;font:600 9.5px/1 var(--mono);letter-spacing:.22em;color:#8a7a5e}
+#mg-tour#mg-tour .mg-plate::before,#mg-tour#mg-tour .mg-plate::after{content:none}
+#mg-tour#mg-tour .mg-plate-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #mg-tour#mg-tour .mg-meta{display:contents}
-#mg-tour#mg-tour .mg-meta small{grid-area:cat;margin-top:8px;color:#6f5f44;font:700 12px/1.45 var(--font);letter-spacing:.06em}
-#mg-tour#mg-tour .mg-pager{grid-area:pager;color:var(--ink);gap:0}
-#mg-tour#mg-tour .mg-pager button{min-width:36px;min-height:36px;color:var(--ink);font:600 16px/1 var(--display-font);border-radius:50%;border:0;transition:background-color .2s,transform .15s}
-#mg-tour#mg-tour .mg-pager button:hover{background:#0000000f}
-#mg-tour#mg-tour .mg-pager button:active{transform:scale(.88)}
-#mg-tour#mg-tour .mg-pager output{color:var(--ink);font:600 11.5px/1 var(--mono);min-width:44px;font-variant-numeric:tabular-nums}
-#mg-tour#mg-tour .mg-plate-head{grid-area:head;margin-top:10px}
-#mg-tour#mg-tour .mg-plate h2{margin:0;color:var(--ink);font:900 clamp(26px,2.5cqw,38px)/.98 var(--display-font);letter-spacing:-.025em;font-feature-settings:"palt";overflow-wrap:normal}
-#mg-tour#mg-tour .mg-plate p{grid-area:desc;margin:14px 0 0;padding-top:13px;border-top:1px solid #00000026;color:#3c362c;font:500 14px/1.85 var(--font);letter-spacing:.04em}
-#mg-tour#mg-tour .mg-actions{grid-area:act;margin-top:4px;column-gap:18px}
-#mg-tour#mg-tour .mg-actions a{color:var(--ink);font:800 13px/1 var(--font);text-decoration:underline 1.5px #b08f52;text-underline-offset:5px;transition:color .2s,text-underline-offset .25s}
-#mg-tour#mg-tour .mg-actions a:hover{color:#7b5c2c;text-underline-offset:7px}
-#mg-tour .mg-no{grid-area:no;display:flex;align-items:baseline;gap:7px;color:#8a7a5e;font:600 10.5px/1 var(--mono);letter-spacing:.1em}
-#mg-tour .mg-no b{display:inline-flex;overflow:hidden;height:1em;font:900 34px/1 var(--display-font);color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#mg-tour .mg-no{grid-area:no;margin:0;display:flex;align-items:baseline;gap:5px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:#c9b18aa6;font-variant-numeric:tabular-nums}
+#mg-tour .mg-no b{display:inline-flex;overflow:hidden;height:1.1em;font:600 11px/1.1 var(--mono);color:var(--gold)}
 #mg-tour .mg-no b span{display:block}
-#mg-tour .mg-plate h2 .w{display:inline-block;white-space:nowrap}
-#mg-tour .mg-plate h2 .ch,#mg-tour .mg-room-title .ch{display:inline-block}
+#mg-tour#mg-tour .mg-meta small{grid-area:cat;margin:0;color:var(--secondary);font:500 12px/1.4 var(--font);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mg-tour#mg-tour .mg-pager{grid-area:pager;gap:0;color:var(--white)}
+#mg-tour#mg-tour .mg-pager button{min-width:36px;min-height:44px;padding:0;border:0;background:none;color:var(--white);font:400 15px/1 var(--mono);opacity:.85;transition:opacity .2s,transform .15s}
+#mg-tour#mg-tour .mg-pager button:hover{opacity:1;background:none}
+#mg-tour#mg-tour .mg-pager button:active{transform:scale(.86)}
+#mg-tour#mg-tour .mg-pager output{min-width:40px;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--white);font-variant-numeric:tabular-nums}
+#mg-tour#mg-tour .mg-plate p{grid-area:desc;margin:6px 0 0;padding:0;border:0;color:#d8d1c4;font:500 14px/1.85 var(--font);letter-spacing:.04em;text-wrap:pretty;line-break:strict;word-break:auto-phrase}
+#mg-tour#mg-tour .mg-actions{grid-area:act;display:flex;flex-wrap:wrap;column-gap:20px;margin-top:2px}
+#mg-tour#mg-tour .mg-actions:empty{display:none}
+#mg-tour#mg-tour .mg-actions a{min-height:40px;color:var(--white);font:600 12.5px/1 var(--font);letter-spacing:.05em;text-decoration:underline 1px #c9b18a99;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+#mg-tour#mg-tour .mg-actions a:hover{color:#e9d1a9;text-decoration-color:var(--gold)}
 @container (min-width:900px){
-  #mg-tour#mg-tour:not([data-short]) .mg-display .mg-mount{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}
-  #mg-tour#mg-tour:not([data-short]) .mg-display .mg-plate{padding:22px 24px 15px;border:0}
+  #mg-tour#mg-tour:not([data-short]) .mg-display .mg-mount{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
+  #mg-tour#mg-tour:not([data-short]) .mg-display .mg-plate{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"no pager" "cat cat" "desc desc" "act act";margin:0;padding:14px 0 0;border:0;border-top:1px solid #c9b18a4d}
+  #mg-tour#mg-tour:not([data-short]) .mg-display .mg-meta small{margin-top:10px;white-space:normal}
+  #mg-tour#mg-tour:not([data-short]) .mg-display .mg-pager{justify-self:end}
 }
-@container (max-width:899px){
-  #mg-tour#mg-tour .mg-plate{grid-template-areas:"head pager" "cat cat" "desc desc" "act act";padding:13px 15px 6px;margin-top:16px;width:min(100%,520px);margin-inline:auto}
-  #mg-tour#mg-tour .mg-plate::after,#mg-tour .mg-no{display:none}
-  #mg-tour#mg-tour .mg-plate-head{margin-top:0}
-  #mg-tour#mg-tour .mg-plate h2{font-size:clamp(21px,6cqw,28px)}
-  #mg-tour#mg-tour .mg-meta small{margin-top:4px;font-size:11.5px}
-  #mg-tour#mg-tour .mg-plate p{margin-top:9px;padding-top:9px;font-size:13px;line-height:1.7}
-}
-#mg-tour#mg-tour[data-short] .mg-plate{grid-template-areas:"head pager" "cat cat" "desc desc" "act act";padding:8px 12px 4px;margin:0}
-#mg-tour#mg-tour[data-short] .mg-plate::after,#mg-tour[data-short] .mg-no{display:none}
-#mg-tour#mg-tour[data-short] .mg-plate h2{font-size:20px}
-#mg-tour#mg-tour[data-short] .mg-plate p{font-size:12px;line-height:1.5;margin-top:6px;padding-top:6px}
+#mg-tour#mg-tour[data-short] .mg-plate{margin:0;padding-top:8px}
+#mg-tour#mg-tour[data-short] .mg-plate p{font-size:12px;line-height:1.55}
+@container (max-width:540px){#mg-tour [data-style=phone] .mg-frame img{max-height:min(calc(var(--height) * .43),calc(var(--height) - 360px))}}
+
 
 /* 到着: 額のまわりを光が一周、文字が順に立ち上がる */
 #mg-tour .mg-frame::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;padding:2px;opacity:0;
@@ -777,10 +765,6 @@ html{scrollbar-gutter:stable}
 @keyframes dp-roll{from{transform:translateY(100%)}}
 @keyframes dp-fade{from{opacity:0;transform:translateY(6px)}}
 
-/* 四隅の計器 */
-#mg-tour .mg-readout{flex:1;display:flex;justify-content:center;gap:18px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:#e9dfcd99;font-variant-numeric:tabular-nums;white-space:nowrap}
-#mg-tour .mg-readout b{font-weight:600;color:#f3e7cf}
-@media(max-width:760px){#mg-tour .mg-readout{display:none}}
 
 /* 押した時の反応 */
 #mg-tour .mg-walk button,#mg-tour .mg-hud button,#mg-tour .mg-browse{transition:transform .15s ease,background-color .2s,color .2s}
@@ -1022,7 +1006,6 @@ html{scrollbar-gutter:stable}
     let i=0;
     el.innerHTML=String(text).split(" ").map(word=>'<span class="w">'+[...word].map(c=>'<span class="ch" style="--i:'+(i++)+'">'+c.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[m])+'</span>').join("")+'</span>').join(" ");
   }
-  const readRoom=tour.querySelector(".mg-readout .rr"), readDist=tour.querySelector(".mg-readout .rd"), readHdg=tour.querySelector(".mg-readout .rh");
   mounts.forEach((mount,i)=>{
     const no=document.createElement("div");
     no.className="mg-no";no.setAttribute("aria-hidden","true");
@@ -2026,7 +2009,6 @@ html{scrollbar-gutter:stable}
     if(active===room)return;
     if(active>0){mounts[active-1].inert=true;mounts[active-1].classList.remove("is-arrived")}
     active=room;
-    readRoom.textContent=String(room).padStart(2,"0");
     label.textContent=names[room];
     visitRoom(room);
     if(room>0)hideHint();
@@ -2039,9 +2021,6 @@ html{scrollbar-gutter:stable}
   }
 
   function showExhibits(pose){
-    const dist=(wrap(pose.distance,loopLength)/100).toFixed(1).padStart(5,"0"), hdg=String(Math.round(wrap(pose.look,360))%360).padStart(3,"0");
-    if(readDist.textContent!==dist)readDist.textContent=dist;
-    if(readHdg.textContent!==hdg)readHdg.textContent=hdg;
     const radians=pose.look*Math.PI/180;
     const sin=Math.sin(radians), cos=Math.cos(radians);
     for(let index=0;index<mounts.length;index++){
